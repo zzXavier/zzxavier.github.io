@@ -1,0 +1,22 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { copy } from '../data/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout locale="en" path="/" title={copy.en.missing} indexable={false}>
+  <div class="reading">
+    <header class="page-heading">
+      <h1>{copy.en.missing}</h1>
+      <p lang="zh-CN">{copy.zh.missing}</p>
+    </header>
+    <div class="missing-links">
+      <a class="action-link" href="/">
+        {copy.en.goHome}<ArrowRight size={16} stroke-width={1.7} aria-hidden="true" />
+      </a>
+      <a class="action-link" href="/zh/" lang="zh-CN">
+        {copy.zh.goHome}<ArrowRight size={16} stroke-width={1.7} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</SiteLayout>

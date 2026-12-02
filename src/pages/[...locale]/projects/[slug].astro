@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { getProjects, type Project } from '../../../data/projects';
+import { copy, localPath, localePaths, type Locale } from '../../../data/site';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const translations = await Promise.all(
+    localePaths().map(async ({ params, props }) => {
+      const projects = await getProjects(props.locale);
+      return projects.map((project) => ({
+        params: { ...params, slug: project.slug },
+        props: { ...props, project },
+      }));
+    }),
+  );
+  return translations.flat();
+}
+
+const { locale, project } = Astro.props as { locale: Locale; project: Project };
+const { Content } = await render(project);
+---
+
+<SiteLayout
+  {locale}
+  path={project.path}
+  title={project.data.title}
+  description={project.data.description}
+  active="/projects/"
+>
+  <article class="reading">
+    <a class="back-link" href={localPath(locale, '/projects/')}>
+      <ArrowLeft size={16} stroke-width={1.7} aria-hidden="true" />
+      {copy[locale].backToProjects}
+    </a>
+    <header class="page-heading detail-heading">
+      <h1>{project.data.title}</h1>
+      {project.data.repository && (
+        <a class="action-link" href={project.data.repository}>
+          {copy[locale].code}
+          <ArrowUpRight size={16} stroke-width={1.7} aria-hidden="true" />
+        </a>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>

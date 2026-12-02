@@ -1,0 +1,32 @@
+---
+import { ChartNoAxesColumnIncreasing, Crop, Droplets, Gauge } from '@lucide/astro';
+import type { Project } from '../data/projects';
+import { localPath, type Locale } from '../data/site';
+
+interface Props {
+  projects: Project[];
+  locale: Locale;
+  headingLevel?: 2 | 3;
+}
+
+const { projects, locale, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const icons = { editing: Crop, efficiency: Gauge, creative: Droplets, software: ChartNoAxesColumnIncreasing };
+---
+
+<ul class="project-grid" role="list">
+  {projects.map(({ data, path }) => {
+    const Icon = icons[data.category];
+    return (
+      <li>
+        <a class="project-card" href={localPath(locale, path)}>
+          <div class="project-card-heading">
+            {headingLevel === 2 && <Icon class="project-icon" size={22} stroke-width={1.55} aria-hidden="true" />}
+            <Heading>{data.title}</Heading>
+          </div>
+          <p>{data.description}</p>
+        </a>
+      </li>
+    );
+  })}
+</ul>

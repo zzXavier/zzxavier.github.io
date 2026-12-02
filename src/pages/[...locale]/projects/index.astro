@@ -1,0 +1,19 @@
+---
+import ProjectGrid from '../../../components/ProjectGrid.astro';
+import { getProjects } from '../../../data/projects';
+import { copy, localePaths, type Locale } from '../../../data/site';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const title = copy[locale].projects;
+const projects = await getProjects(locale);
+---
+
+<SiteLayout {locale} path="/projects/" {title}>
+  <header class="page-heading">
+    <h1>{title}</h1>
+  </header>
+  <ProjectGrid {projects} {locale} />
+</SiteLayout>

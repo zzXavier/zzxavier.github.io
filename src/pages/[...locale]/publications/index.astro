@@ -1,0 +1,19 @@
+---
+import PublicationCard from '../../../components/PublicationCard.astro';
+import { copy, localePaths, type Locale } from '../../../data/site';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const title = copy[locale].publications;
+---
+
+<SiteLayout {locale} path="/publications/" {title}>
+  <div class="reading">
+    <header class="page-heading">
+      <h1>{title}</h1>
+    </header>
+    <PublicationCard {locale} />
+  </div>
+</SiteLayout>

@@ -1,0 +1,95 @@
+---
+import { BookOpen, Compass, MessageCircle } from '@lucide/astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import DashboardFlow from '../../components/navfolio/DashboardFlow.astro';
+import DoingCard from '../../components/navfolio/DoingCard.astro';
+import GitHubIcon from '../../components/navfolio/GitHubIcon.astro';
+import GitHubHeatmap from '../../components/navfolio/GitHubHeatmap.astro';
+import IntroCard from '../../components/navfolio/IntroCard.astro';
+import NavigationCard from '../../components/navfolio/NavigationCard.astro';
+import ProfileCard from '../../components/navfolio/ProfileCard.astro';
+import { getProjects } from '../../data/projects';
+import { copy, languageTags, localPath, localePaths, profile, siteName, updates, type Locale } from '../../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const text = copy[locale];
+const identity = profile[locale];
+const projects = await getProjects(locale);
+const dateFormat = new Intl.DateTimeFormat(languageTags[locale], { dateStyle: 'medium', timeZone: 'UTC' });
+const recent = updates.toSorted((left, right) => right.date.localeCompare(left.date)).slice(0, 3);
+const socials = [
+  { label: 'GitHub', href: profile.github, Icon: GitHubIcon },
+  { label: locale === 'zh' ? '知乎' : 'Zhihu', href: profile.zhihu, Icon: MessageCircle },
+  { label: 'CSDN', href: profile.csdn, Icon: BookOpen },
+];
+const links = [
+  {
+    icon: 'publications',
+    title: text.publications,
+    subtitle: locale === 'zh' ? '全文和引用信息' : 'Full text and citations',
+    href: localPath(locale, '/publications/'),
+  },
+  {
+    icon: 'projects',
+    title: text.projects,
+    subtitle: locale === 'zh' ? '图像编辑和几个小工具' : 'Image editing and small tools',
+    href: localPath(locale, '/projects/'),
+  },
+  {
+    icon: 'awards',
+    title: text.awards,
+    subtitle: locale === 'zh' ? '奖学金和竞赛' : 'Scholarships and competitions',
+    href: localPath(locale, '/awards/'),
+  },
+  {
+    icon: 'cv',
+    title: text.cv,
+    subtitle: locale === 'zh' ? '教育背景与研究经历' : 'Education and research experience',
+    href: localPath(locale, '/cv/'),
+  },
+] as const;
+---
+
+<SiteLayout locale={locale} path="/">
+  <DashboardFlow>
+    <ProfileCard
+      slot="profile"
+      profile={{
+        name: siteName[locale],
+        handle: '@zzXavier',
+        avatar: '/images/profile.png',
+        avatarAlt: identity.avatarAlt,
+        mbti: profile.mbti,
+      }}
+    />
+    <div slot="connect" class="connect-card">
+      {socials.map(({ label, href, Icon }) => (
+        <a href={href} title={label} aria-label={label}>
+          <Icon size={18} stroke-width={1.55} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+    <NavigationCard slot="navigation" items={links} label={locale === 'zh' ? '快捷入口' : 'Quick links'} />
+    <IntroCard slot="intro" {locale} />
+    <GitHubHeatmap slot="activity" {locale} />
+    <section slot="projects" id="selected-projects" class="projects-section" aria-labelledby="selected-projects-heading">
+      <div class="section-heading">
+        <h2 id="selected-projects-heading"><Compass size={20} stroke-width={1.55} aria-hidden="true" />{text.selectedProjects}</h2>
+      </div>
+      <ProjectGrid {projects} {locale} headingLevel={3} />
+    </section>
+    <DoingCard
+      slot="doing"
+      title={text.recentUpdates}
+      items={recent.map((item) => ({
+        text: item[locale],
+        href: item.path.startsWith('/') ? localPath(locale, item.path) : item.path,
+        date: item.date,
+        dateLabel: dateFormat.format(new Date(item.date)),
+      }))}
+    />
+  </DashboardFlow>
+</SiteLayout>

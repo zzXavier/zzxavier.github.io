@@ -1,0 +1,24 @@
+---
+import AwardList from '../../components/AwardList.astro';
+import { copy, localePaths, type Locale } from '../../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const title = copy[locale].awards;
+---
+
+<SiteLayout {locale} path="/awards/" {title}>
+  <div class="reading">
+    <header class="page-heading awards-heading">
+      <h1>{title}</h1>
+    </header>
+    <AwardList {locale} />
+  </div>
+</SiteLayout>
+
+<style>
+  .awards-heading { margin-bottom: 26px; }
+  .awards-heading h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+</style>

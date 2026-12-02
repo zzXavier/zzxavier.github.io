@@ -1,0 +1,28 @@
+---
+import { getProjects } from '../../data/projects';
+import { copy, localPath, localePaths, navigation, publication, type Locale } from '../../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const title = copy[locale].sitemap;
+const projects = await getProjects(locale);
+const items = [
+  ...navigation.map((item) => ({ path: item.path, label: item[locale] })),
+  { path: publication.path, label: publication.shortTitle },
+  ...projects.map(({ data, path }) => ({ path, label: data.title })),
+];
+---
+
+<SiteLayout {locale} path="/sitemap/" {title}>
+  <div class="reading">
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p><a href="/sitemap.xml">{locale === 'zh' ? 'XML 站点地图' : 'XML sitemap'}</a></p>
+    </header>
+    <ul class="prose">
+      {items.map(({ path, label }) => <li><a href={localPath(locale, path)}>{label}</a></li>)}
+    </ul>
+  </div>
+</SiteLayout>

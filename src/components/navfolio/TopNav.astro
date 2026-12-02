@@ -1,0 +1,96 @@
+---
+import { Menu, Moon, Sun } from '@lucide/astro';
+import GitHubIcon from './GitHubIcon.astro';
+import { copy, languageTags, localPath, navigation, profile, siteName, type Locale } from '../../data/site';
+import '../../styles/navfolio-navigation.css';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  active: string;
+  indexable: boolean;
+}
+
+const { locale, path, active, indexable } = Astro.props;
+const otherLocale = locale === 'en' ? 'zh' : 'en';
+---
+
+<header class="blog-top-nav">
+  <button
+    class="mobile-menu-toggle"
+    type="button"
+    aria-label={locale === 'zh' ? '菜单' : 'Menu'}
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    data-mobile-menu-toggle
+  >
+    <Menu size={18} stroke-width={1.8} aria-hidden="true" />
+  </button>
+  <a class="brand" href={localPath(locale, '/')}>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-title">{siteName[locale]}</span>
+  </a>
+  <nav id="primary-navigation" class="nav-links" aria-label={copy[locale].navigation}>
+    {navigation.map((item) => (
+      <a
+        class:list={['nav-link', { active: indexable && item.path === active }]}
+        href={localPath(locale, item.path)}
+        aria-current={indexable && item.path === path ? 'page' : undefined}
+      >
+        {item[locale]}
+      </a>
+    ))}
+  </nav>
+  <div class="nav-actions">
+    <a class="github-action" href={profile.github} aria-label="GitHub" title="GitHub">
+      <GitHubIcon size={17} />
+    </a>
+    <button
+      type="button"
+      aria-label={locale === 'zh' ? '深色模式' : 'Dark mode'}
+      aria-pressed="false"
+      data-theme-toggle
+    >
+      <Moon class="theme-icon-moon" size={17} stroke-width={1.7} aria-hidden="true" />
+      <Sun class="theme-icon-sun" size={17} stroke-width={1.7} aria-hidden="true" />
+    </button>
+    <a
+      href={localPath(otherLocale, path)}
+      lang={languageTags[otherLocale]}
+      hreflang={languageTags[otherLocale]}
+      aria-label={otherLocale === 'zh' ? '切换到简体中文' : 'Switch to English'}
+      data-language-switch
+    >
+      {otherLocale === 'zh' ? '中文' : 'EN'}
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const header = document.querySelector('.blog-top-nav');
+    const toggle = header?.querySelector('[data-mobile-menu-toggle]');
+    if (!header || !toggle) return;
+
+    const setMenuOpen = (open) => {
+      header.toggleAttribute('data-mobile-menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setMenuOpen(!header.hasAttribute('data-mobile-menu-open')));
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !header.contains(event.target)) setMenuOpen(false);
+    });
+    header.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Node) || !header.contains(next)) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.hasAttribute('data-mobile-menu-open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    header.setAttribute('data-menu-ready', '');
+  })();
+</script>

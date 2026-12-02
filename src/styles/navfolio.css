@@ -1,0 +1,34 @@
+/* Navfolio's green-soft palette and paper surfaces. See LICENSE-Navfolio. */
+:root[data-palette='green-soft'] {
+  --accent-dark: #3f5348;
+  --paper-bg: #fdfdf9;
+  --paper-surface: #fffffc;
+  --paper-line: rgba(31, 35, 40, 0.075);
+  --paper-ink: #272d28;
+  --paper-ink-soft: #667066;
+  --paper-nav: rgba(255, 255, 252, 0.92);
+  --paper-control: rgba(246, 248, 245, 0.76);
+  --paper-control-hover: rgba(238, 243, 237, 0.92);
+  --paper-page-bg: #fdfdf9;
+  --paper-accent: #667d6d;
+  --paper-accent-soft: #edf3ed;
+  --paper-shadow: 0 1px 2px rgba(31, 35, 40, 0.03), 0 4px 12px rgba(31, 35, 40, 0.02);
+  color-scheme: light;
+}
+
+:root[data-palette='green-soft'][data-theme='dark'] {
+  --accent-dark: #d3dfd2;
+  --paper-bg: #171b18;
+  --paper-surface: #202620;
+  --paper-line: rgba(217, 229, 213, 0.08);
+  --paper-ink: #eaebe5;
+  --paper-ink-soft: #b5beb1;
+  --paper-nav: rgba(32, 38, 32, 0.92);
+  --paper-control: rgba(42, 51, 43, 0.72);
+  --paper-control-hover: rgba(52, 64, 53, 0.88);
+  --paper-page-bg: linear-gradient(180deg, rgba(23, 27, 24, 0.98), rgba(17, 20, 17, 0.98));
+  --paper-accent: #a8baa9;
+  --paper-accent-soft: #2b372d;
+  --paper-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.08);
+  color-scheme: dark;
+}

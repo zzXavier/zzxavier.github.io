@@ -1,0 +1,133 @@
+---
+import { Award, BookOpen, BriefcaseBusiness, Compass, ExternalLink } from '@lucide/astro';
+
+const icons = { publications: BookOpen, projects: Compass, awards: Award, cv: BriefcaseBusiness };
+
+interface NavItem {
+  icon: keyof typeof icons;
+  title: string;
+  subtitle: string;
+  href: string;
+}
+
+const { items, label } = Astro.props as { items: readonly NavItem[]; label: string };
+---
+
+<article class="nav-card">
+  <nav aria-label={label}>
+    {
+      items.map((item) => {
+        const Icon = icons[item.icon];
+        return <a class="nav-item" href={item.href}>
+          <span class="nav-icon">
+            <Icon size={20} stroke-width={1.55} aria-hidden="true" />
+          </span>
+          <span>
+            <strong>{item.title}</strong>
+            <small>{item.subtitle}</small>
+          </span>
+          <ExternalLink size={17} stroke-width={1.55} aria-hidden="true" />
+        </a>;
+      })
+    }
+  </nav>
+</article>
+
+<style>
+  .nav-card {
+    width: 100%;
+    padding: 20px 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  nav {
+    display: grid;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--paper-ink);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .nav-item:hover {
+    background: transparent;
+    color: var(--paper-accent);
+  }
+
+  .nav-icon,
+  .nav-item > svg {
+    color: var(--paper-accent);
+  }
+
+  .nav-icon svg,
+  .nav-item > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: 0.96rem;
+    font-weight: 650;
+  }
+
+  small {
+    margin-top: 2px;
+    color: var(--paper-ink-soft);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 820px) {
+    .nav-card {
+      padding: 0;
+    }
+
+    nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      justify-content: start;
+      min-width: 0;
+      padding: 9px 0;
+    }
+
+    .nav-icon {
+      display: grid;
+      place-items: center;
+    }
+
+    strong {
+      max-width: 100%;
+      text-align: left;
+    }
+
+    small,
+    .nav-item > svg {
+      display: none;
+    }
+  }
+</style>

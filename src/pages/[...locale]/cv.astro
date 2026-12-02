@@ -1,0 +1,94 @@
+---
+import { getProjects } from '../../data/projects';
+import AwardList from '../../components/AwardList.astro';
+import { copy, localPath, localePaths, profile, publication, siteName, type Locale } from '../../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const title = copy[locale].cv;
+const projects = await getProjects(locale);
+const cv = {
+  en: {
+    education: 'Education',
+    degree: 'B.S. in Computer Science and Technology',
+    interests: 'Research interests',
+    focus: 'Computer vision, generative models, and one-step image editing.',
+    research: 'Research experience',
+    editing: 'One-step image editing',
+    advisor: 'Ongoing research advised by',
+    skills: 'Skills',
+    skillList: [
+      'Python, pandas, and NumPy',
+      'Statistical analysis, data visualization, and analytical dashboards',
+      'Machine learning',
+      'C++ algorithms',
+      'Web development, Java, and MySQL',
+    ],
+  },
+  zh: {
+    education: '教育背景',
+    degree: '计算机科学与技术专业本科',
+    interests: '研究方向',
+    focus: '计算机视觉、生成模型和一步图像编辑。',
+    research: '研究经历',
+    editing: '一步图像编辑',
+    advisor: '指导老师',
+    skills: '技能',
+    skillList: [
+      'Python、pandas 和 NumPy',
+      '统计分析、数据可视化与分析仪表盘',
+      '机器学习',
+      'C++ 算法',
+      'Web 开发、Java 与 MySQL',
+    ],
+  },
+}[locale];
+---
+
+<SiteLayout {locale} path="/cv/" {title}>
+  <article class="reading">
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p>{siteName[locale]}</p>
+    </header>
+    <div class="prose cv-body">
+      <section aria-labelledby="education">
+        <h2 id="education">{cv.education}</h2>
+        <p><strong>{profile[locale].school} (BNBU)</strong><br />{cv.degree} · 2024–2028</p>
+      </section>
+      <section aria-labelledby="research-interests">
+        <h2 id="research-interests">{cv.interests}</h2>
+        <p>{cv.focus}</p>
+      </section>
+      <section aria-labelledby="research-experience">
+        <h2 id="research-experience">{cv.research}</h2>
+        <ul>
+          <li>
+            <a href={localPath(locale, publication.path)}><strong>{publication.shortTitle}</strong> · {publication[locale].subtitle}</a>
+            <br />{publication.venue} · {publication[locale].role}
+          </li>
+          <li>
+            <strong>{cv.editing}</strong>
+            <br />{cv.advisor} <a href={profile.advisor.url}>{profile.advisor[locale]}</a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="skills">
+        <h2 id="skills">{cv.skills}</h2>
+        <ul>{cv.skillList.map((skill) => <li>{skill}</li>)}</ul>
+      </section>
+      <section aria-labelledby="awards">
+        <h2 id="awards"><a href={localPath(locale, '/awards/')}>{copy[locale].awards}</a></h2>
+        <AwardList {locale} compact />
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">{copy[locale].selectedProjects}</h2>
+        <ul>
+          {projects.map(({ data, path }) => <li><a href={localPath(locale, path)}>{data.title}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </article>
+</SiteLayout>

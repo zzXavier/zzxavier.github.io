@@ -1,0 +1,112 @@
+---
+import NavfolioFrame from './NavfolioFrame.astro';
+import TopNav from '../components/navfolio/TopNav.astro';
+import {
+  copy,
+  languageTags,
+  localPath,
+  siteName,
+  type Locale,
+} from '../data/site';
+import '@fontsource/maple-mono/latin-400.css';
+import '@fontsource/maple-mono/latin-400-italic.css';
+import '@fontsource/maple-mono/latin-600.css';
+import '@fontsource/maple-mono/latin-700.css';
+import '../styles/navfolio.css';
+import '../styles/site.css';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title?: string;
+  description?: string;
+  active?: string;
+  indexable?: boolean;
+}
+
+const {
+  locale,
+  path,
+  title,
+  description = copy[locale].siteDescription,
+  active = path,
+  indexable = true,
+} = Astro.props;
+const text = copy[locale];
+const name = siteName[locale];
+const pageTitle = title ? title + ' · ' + name : name;
+const canonical = new URL(localPath(locale, path), Astro.site);
+---
+
+<NavfolioFrame htmlLang={languageTags[locale]} palette="green-soft">
+  <Fragment slot="head">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png" />
+    {indexable ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={new URL(path, Astro.site)} />
+        <link rel="alternate" hreflang="zh-CN" href={new URL(localPath('zh', path), Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={new URL('/images/profile.png', Astro.site)} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    <script is:inline>
+      (() => {
+        const storageKey = 'xavier-site-theme';
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+        const root = document.documentElement;
+        let preference;
+
+        try {
+          preference = localStorage.getItem(storageKey);
+        } catch {}
+
+        if (preference !== 'dark' && preference !== 'light') preference = null;
+
+        function applyTheme(theme) {
+          root.dataset.theme = theme;
+          document.querySelector('[data-theme-toggle]')?.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+
+        applyTheme(preference ?? (systemTheme.matches ? 'dark' : 'light'));
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.querySelector('[data-theme-toggle]');
+          button?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+          button?.addEventListener('click', () => {
+            preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(preference);
+            try {
+              localStorage.setItem(storageKey, preference);
+            } catch {}
+          });
+        });
+
+        systemTheme.addEventListener('change', ({ matches }) => {
+          if (!preference) applyTheme(matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
+  </Fragment>
+
+  <Fragment slot="navigation">
+    <a class="skip-link" href="#main">{text.skip}</a>
+    <TopNav {locale} {path} {active} {indexable} />
+  </Fragment>
+
+  {path === '/' && indexable ? <slot /> : <main id="main" class="site-main"><slot /></main>}
+
+  <footer class="site-footer">
+    <span>{name}</span>
+    <a href="https://github.com/dodolalorc/astro-navfolio" lang="en">Navfolio</a>
+  </footer>
+</NavfolioFrame>

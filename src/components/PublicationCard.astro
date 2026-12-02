@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { copy, localPath, publication, type Locale } from '../data/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const text = publication[locale];
+---
+
+<article class="paper-card">
+  <h2>
+    <a class="paper-name" lang="en" href={publication.arxiv}>{publication.shortTitle}</a>
+    <span class="paper-subtitle">{text.subtitle}</span>
+  </h2>
+  <div class="paper-meta">
+    <span class="meta-pill">{publication.venue}</span>
+    <span>{text.role}</span>
+    <span>{text.status}</span>
+  </div>
+  <p class="paper-summary">{text.summary}</p>
+  <a class="action-link" href={localPath(locale, publication.path)}>
+    {copy[locale].viewPublication}
+    <ArrowRight size={16} stroke-width={1.7} aria-hidden="true" />
+  </a>
+</article>

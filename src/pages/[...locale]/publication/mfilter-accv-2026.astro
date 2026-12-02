@@ -1,0 +1,37 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import { copy, localPath, localePaths, publication, type Locale } from '../../../data/site';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+export const getStaticPaths = () => localePaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const paper = publication[locale];
+const title = publication.shortTitle + ' · ' + paper.subtitle;
+---
+
+<SiteLayout {locale} path={publication.path} {title} description={paper.summary} active="/publications/">
+  <article class="reading">
+    <a class="back-link" href={localPath(locale, '/publications/')}>
+      <ArrowLeft size={16} stroke-width={1.7} aria-hidden="true" />
+      {copy[locale].backToPublications}
+    </a>
+    <header class="page-heading detail-heading">
+      <h1><span lang="en">{publication.shortTitle}</span> <span>{paper.subtitle}</span></h1>
+      <div class="paper-meta">
+        <span class="meta-pill">{publication.venue}</span>
+        <span>{paper.status}</span>
+        <span>{paper.role}</span>
+      </div>
+      <p class="authors">{paper.authors}</p>
+      <p class="contribution">{paper.contribution}</p>
+      <a class="action-link" href={publication.arxiv}>{locale === 'zh' ? '在 arXiv 上读全文' : 'Read on arXiv'} ↗</a>
+    </header>
+    <div class="prose">
+      <h2>{locale === 'zh' ? '论文简介' : 'Overview'}</h2>
+      <p>{paper.body}</p>
+      <h2>{locale === 'zh' ? '引用信息' : 'Citation'}</h2>
+      <p>{paper.authors}. <cite lang="en">{publication.shortTitle}: {publication.en.subtitle}.</cite> {paper.fullVenue}.</p>
+    </div>
+  </article>
+</SiteLayout>

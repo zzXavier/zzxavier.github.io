@@ -1,0 +1,140 @@
+---
+import { profile, siteName, type Locale } from '../../data/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+const identity = profile[locale];
+---
+
+<article class="glass-card intro-card" id="intro">
+  <div class="intro-copy">
+    <div class="quote-mark" aria-hidden="true">"</div>
+    <h1><span>{zh ? '你好，' : 'Hi, '}</span>{zh ? '我是' : 'I’m '}<em>{siteName[locale]}</em>{zh ? '。' : '.'}</h1>
+    <p class="intro-note">{identity.tagline}</p>
+    {zh ? (
+      <>
+        <p>你也可以叫我 Xavier。我在{identity.school}读计算机科学与技术，2024 年入学。</p>
+        <p>平时写点小工具，也参加程序设计和数学建模比赛。</p>
+        <p>我的研究方向是计算机视觉，主要做一步图像编辑。</p>
+      </>
+    ) : (
+      <>
+        <p>I started my degree in Computer Science and Technology at {identity.school} (BNBU) in 2024.</p>
+        <p>I write small tools and take part in programming and mathematical modeling contests.</p>
+        <p>My research is in computer vision, with a focus on one-step image editing.</p>
+      </>
+    )}
+  </div>
+</article>
+
+<style>
+  .intro-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .intro-card:hover {
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .intro-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quote-mark {
+    margin-bottom: 2px;
+    color: rgba(102, 125, 109, 0.32);
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 0.7;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    color: var(--paper-ink);
+    max-width: none;
+    font-size: clamp(2.2rem, 4vw, 3.35rem);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    color: var(--paper-accent);
+    font-style: normal;
+  }
+
+  h1 em {
+    color: var(--paper-accent);
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  h1 em:lang(zh-CN) {
+    font-style: normal;
+  }
+
+  .intro-copy .intro-note {
+    display: block;
+    width: auto;
+    max-width: 52ch;
+    margin: 0 0 26px auto;
+    padding: 0;
+    border: 0;
+    color: var(--paper-ink-soft);
+    font-family: var(--font-note);
+    font-size: clamp(0.96rem, 1.35vw, 1.12rem);
+    font-style: italic;
+    line-height: 1.72;
+    text-align: right;
+  }
+
+  p {
+    width: 100%;
+    margin: 0 0 12px;
+    color: var(--paper-ink);
+    max-width: 66ch;
+    font-size: 1.02rem;
+    line-height: 1.92;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .intro-card {
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      white-space: normal;
+    }
+
+    .intro-copy .intro-note {
+      margin-left: 0;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .intro-copy p:not(.intro-note) {
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+
+    .intro-copy p:last-child { margin-bottom: 0; }
+  }
+</style>
