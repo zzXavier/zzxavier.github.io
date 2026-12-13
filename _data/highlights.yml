@@ -1,6 +1,6 @@
 subject-consistent-image-editing:
   title: Subject consistency in image editing
-  summary: "Adding a reference image improved subject similarity from 0.562 to 0.589, but less of the background matched the requested color across four held-out edits."
+  summary: "A reference image increased similarity to the source, but less of the background matched the requested color. I compared the two effects on four held-out edits."
   metric: Target color coverage
   conditions: "Four held-out requests · Same products and seeds"
   unit: "%"
@@ -9,9 +9,20 @@ subject-consistent-image-editing:
       value: 22.7
     - label: Global ref.
       value: 12.4
+  detail: "The share of the background matching the request fell by 10.3 percentage points."
+  alternate:
+    metric: Reference similarity
+    unit: ""
+    values:
+      - label: Text only
+        value: 0.562
+      - label: Global ref.
+        value: 0.589
+    detail: "Mean similarity rose by 0.027 when the entire image received reference conditioning."
+  note: /notes/subject-consistency/
 few-step-diffusion-distillation:
   title: Few-step diffusion distillation
-  summary: "I compared a four-step adapter with a 20-step teacher on a laptop RTX 4060. The adapter ran faster but failed to render a bicycle on one prompt."
+  summary: "My four-step adapter cut median latency from 2.774 to 0.655 seconds on a laptop RTX 4060. On one prompt, the adapter left out the bicycle."
   metric: Median latency
   conditions: "256-pixel benchmark · Laptop RTX 4060"
   unit: " s"
@@ -20,3 +31,15 @@ few-step-diffusion-distillation:
       value: 2.774
     - label: 4 steps
       value: 0.655
+  note: /notes/missing-bicycle/
+replayable-image-editing-agent:
+  title: A replayable image editing agent
+  summary: "I logged 18 ComfyUI workflows to test when a retry helps. Both policies recovered from injected rendering errors, yet the two ordinary edits still missed their targets."
+  metric: "Outcomes by test"
+  conditions: "Both fixed and feedback policies"
+  unit: "/2"
+  values:
+    - label: Recovered
+      value: 2
+    - label: Edits passed
+      value: 0

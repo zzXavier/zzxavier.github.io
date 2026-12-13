@@ -1,0 +1,94 @@
+.match-viewer {
+  margin:24px 0;
+  color:var(--muted);
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  line-height:1.45;
+}
+.match-viewer [hidden] { display:none; }
+.mv-toolbar,.mv-pairs,.match-viewer figcaption {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.mv-toolbar { margin-bottom:10px; font-size:13px; }
+.mv-pairs { gap:4px; }
+.mv-pairs span { margin-right:6px; }
+.mv-pairs button {
+  font-weight:550; min-height:36px; padding:5px 12px;
+  background:var(--tint); color:var(--body); border-radius:4px;
+}
+.mv-pairs button:hover { color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.mv-pairs button[aria-pressed=true] { background:var(--blue); color:var(--paper); }
+
+/* Aligned crops of Figure 3. The two rows start at y = 204 and 640. */
+.mv-frame {
+  position:relative; aspect-ratio:1018/310; overflow:hidden;
+  border-radius:6px; background:var(--tint); isolation:isolate;
+}
+.mv-frame:focus-within { outline:3px solid var(--accent); outline-offset:3px; }
+.mv-layer { position:absolute; inset:0; user-select:none; }
+.mv-layer img {
+  position:absolute; left:var(--mv-x); top:-206.45161%;
+  width:314.34185%; max-width:none; height:auto;
+}
+.mv-before { clip-path:inset(0 calc(100% - var(--mv-split)) 0 0); }
+.mv-before img { top:-65.80645%; }
+.mv-layer span {
+  position:absolute; top:10px; padding:3px 9px; border-radius:3px;
+  color:white; background:rgba(9,26,38,.87); font-size:13px; font-weight:550;
+}
+.mv-before span { left:10px; }
+.mv-after span { right:10px; }
+
+/* The native control covers the entire image and handles taps, swipes and arrow keys. */
+.mv-frame input {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0;
+  cursor:ew-resize; opacity:0; touch-action:pan-y; appearance:none; -webkit-appearance:none;
+}
+.mv-frame input::-webkit-slider-thumb { -webkit-appearance:none; width:1px; height:1px; }
+.mv-frame input::-moz-range-thumb { width:1px; height:1px; border:0; }
+.mv-divider {
+  position:absolute; pointer-events:none; top:0; bottom:0; left:var(--mv-split);
+  width:2px; margin-left:-1px; background:white; box-shadow:0 0 5px rgba(0,0,0,.55);
+}
+.mv-divider svg {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  background:white; color:#152c3b; border-radius:50%; box-shadow:0 1px 5px rgba(0,0,0,.35);
+}
+.match-viewer figcaption { margin-top:12px; align-items:baseline; }
+.match-viewer figcaption a { flex-shrink:0; font-weight:550; text-decoration:none; }
+.match-viewer figcaption a:hover { text-decoration:underline; }
+.mv-scene { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.mv-ratios { color:var(--accent); font-weight:650; margin-left:5px; white-space:nowrap; }
+.mv-counts { display:block; margin-top:4px; }
+.mv-compact { margin:18px 0 0; }
+.mv-compact figcaption { margin-top:9px; }
+
+.mv-results {
+  margin:20px 0; width:100%; border-collapse:collapse;
+  font-size:15px; font-variant-numeric:tabular-nums;
+}
+.mv-results th,.mv-results td { border-bottom:1px solid var(--rule); padding:9px 12px; text-align:right; }
+.mv-results th:first-child { text-align:left; }
+.mv-results th { font-weight:500; }
+.mv-results thead th { color:var(--muted); font-size:13px; }
+.mv-results .mv-ours { background:var(--tint); color:var(--accent); }
+.mv-results .mv-ours > * { font-weight:650; }
+@media (max-width:560px) {
+  .match-viewer,.mv-results { font-size:13px; }
+  .mv-toolbar { font-size:12px; }
+  .mv-pairs button { padding:6px 8px; }
+  .mv-layer span { top:6px; padding:2px 5px; font-size:11px; }
+  .mv-before span { left:6px; }
+  .mv-after span { right:6px; }
+  .mv-divider svg { width:28px; height:28px; }
+  .mv-results th,.mv-results td { padding:7px 5px; }
+}
+@media (max-width:370px) {
+  .mv-pairs > span { display:none; }
+  .match-viewer figcaption { flex-wrap:wrap; }
+}
+@media print {
+  .match-viewer { break-inside:avoid; }
+  .match-viewer .mv-original[hidden] { display:block; }
+  .match-viewer .mv-live,.match-viewer figcaption { display:none; }
+}

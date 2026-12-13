@@ -11,5 +11,14 @@
     <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
     <a href="https://github.com/{{ site.author.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
     <a href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
+    <a href="{{ '/files/zhixiong-zhang-cv.pdf' | relative_url }}" download><i class="fa-solid fa-download" aria-hidden="true"></i>CV PDF</a>
   </div>
 </aside>
+{% if page.url == "/" %}
+<nav class="interest-links" aria-label="Research interests">
+  <h2>Research interests</h2>
+  <a href="{{ '/projects/subject-consistent-image-editing/' | relative_url }}">Controllable editing</a>
+  <a href="{{ '/projects/few-step-diffusion-distillation/' | relative_url }}">Efficient generation</a>
+  <a href="{{ '/publication/mfilter-accv-2026/' | relative_url }}">Visual correspondence</a>
+</nav>
+{% endif %}

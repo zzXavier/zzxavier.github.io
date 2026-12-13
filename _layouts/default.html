@@ -11,7 +11,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.url == "/cv/" %} class="cv-page"{% endif %}>
+  <body id="top"{% if page.url == "/cv/" %} class="cv-page"{% elsif page.url == "/" %} class="home-page"{% elsif page.research_note %} class="note-page"{% endif %}>
     <a class="skip" href="#main">Skip to content</a>
 
     {% include browser-upgrade.html %}

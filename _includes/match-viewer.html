@@ -1,0 +1,46 @@
+<figure class="match-viewer{% if include.compact %} mv-compact{% endif %}"{% unless include.compact %} id="matches"{% endunless %} data-match-viewer>
+  <a class="mv-original" href="{{ '/images/mfilter-pairs.jpg' | relative_url }}">
+    <img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" width="3200" height="980" alt="Three scenes from MegaDepth1500. The top row shows XFeat matches. With MFilter in the bottom row, inlier ratios increase from 52.0% to 57.3%, 42.0% to 48.4% and 50.2% to 58.9%.">
+  </a>
+  <div class="mv-live" hidden>
+    <div class="mv-toolbar">
+      <div class="mv-pairs" role="group" aria-label="MegaDepth1500 image pair">
+        <span>Pair</span>
+        <button type="button" value="0168">0168</button>
+        <button type="button" value="0211">0211</button>
+        <button type="button" value="0662">0662</button>
+      </div>
+      <span>Drag to compare</span>
+    </div>
+    <div class="mv-frame">
+      <div class="mv-layer mv-after" aria-hidden="true">
+        <img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" alt="" draggable="false">
+        <span>MFilter</span>
+      </div>
+      <div class="mv-layer mv-before" aria-hidden="true">
+        <img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" alt="" draggable="false">
+        <span>XFeat</span>
+      </div>
+      <input type="range" min="0" max="100" value="45" aria-label="Reveal XFeat on the left and MFilter on the right">
+      <div class="mv-divider" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m14 13-5 5 5 5m8-10 5 5-5 5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <div class="mv-report" aria-live="polite" aria-atomic="true" hidden>
+      <span class="mv-scene"></span>
+      <span>Inlier ratio</span>
+      <span class="mv-ratios"></span>
+      {% unless include.compact %}<span class="mv-counts"></span>{% endunless %}
+    </div>
+    {% if include.compact %}
+      <a href="{{ '/publication/mfilter-accv-2026/#matches' | relative_url }}">Details <span aria-hidden="true">→</span></a>
+    {% else %}
+      <a href="{{ '/images/mfilter-pairs.jpg' | relative_url }}">Full figure <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </figcaption>
+</figure>
+<script defer src="{{ '/assets/js/match-viewer.js' | relative_url }}"></script>

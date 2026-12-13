@@ -32,6 +32,8 @@ layout: default
             {% else %}
               <a href="{{ '/projects/' | relative_url }}#{{ page.project_group | slugify }}" class="return-link">← {{ page.project_group }}</a>
             {% endif %}
+          {% elsif page.research_note %}
+            <a href="{{ '/notes/' | relative_url }}" class="return-link">← Research notes</a>
           {% elsif page.collection == "publications" %}
             <a href="{{ '/publications/' | relative_url }}" class="return-link">← Publications</a>
           {% endif %}
@@ -101,7 +103,14 @@ layout: default
       {% if page.collection == 'projects' %}
         <a class="return-link project-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
       {% else %}
-        {% include post_pagination.html %}
+        {% if page.research_note %}
+          <section class="block related-notes">
+            <h2 class="section-heading">More research notes</h2>
+            {% include notes-list.html %}
+          </section>
+        {% else %}
+          {% include post_pagination.html %}
+        {% endif %}
       {% endif %}
     </div>
 

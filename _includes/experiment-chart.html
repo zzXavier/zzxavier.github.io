@@ -1,12 +1,14 @@
 {% assign chart = site.data.highlights[include.project.slug] %}
-{% assign highest = chart.values | map: 'value' | sort | last %}
+{% assign series = chart %}
+{% if include.alternate %}{% assign series = chart.alternate %}{% endif %}
+{% assign highest = series.values | map: 'value' | sort | last %}
 <figure class="experiment-chart">
-  <figcaption>{{ chart.metric }}</figcaption>
-  {% for row in chart.values %}
+  <figcaption>{{ series.metric }}</figcaption>
+  {% for row in series.values %}
     <div class="measure">
       <span>{{ row.label }}</span>
-      <span aria-hidden="true" class="bar" style="width: {{ row.value | times: 100.0 | divided_by: highest | round: 2 }}%"></span>
-      <span>{{ row.value }}{{ chart.unit }}</span>
+      <span aria-hidden="true" class="chart-track"><span class="bar" style="width: {{ row.value | times: 100.0 | divided_by: highest | round: 2 }}%"></span></span>
+      <span>{{ row.value }}{{ series.unit }}</span>
     </div>
   {% endfor %}
   <small>{{ chart.conditions }}</small>

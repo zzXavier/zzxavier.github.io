@@ -17,20 +17,43 @@ custom_venue: true
 
 ## Which matches should we keep?
 
-A window can look almost identical to several others on the same building. A high similarity score alone can make the wrong pair look convincing. We use evidence from both images to estimate how reliably each keypoint can be matched, then combine the two estimates with descriptor similarity to rank candidate matches.
+Two windows on the same building can look almost identical. When a camera moves, how can we tell which window we are seeing again? MFilter uses clues from both images to rank the matches that a sparse matcher has already found.
+
+{% include match-viewer.html %}
+
+The lines connect candidate matches. Each example in [Figure 3](https://arxiv.org/html/2611.37076v1#S4.F3) shows the original XFeat matches and the subset that MFilter keeps. The inlier ratio measures the share of matches that pass a geometric check.
+
+## How MFilter works
+
+We score each endpoint of a candidate match with the same small network. We combine those scores with descriptor similarity, then pass the highest-ranked matches to the camera pose estimator. The feature extractor, initial matches and geometric solver stay fixed throughout the comparison.
 
 <figure class="paper-figure">
   <a href="{{ '/images/mfilter-method.png' | relative_url }}"><img src="{{ '/images/mfilter-method.png' | relative_url }}" alt="A shared network scores both ends of each XFeat match. The scores and descriptor similarity determine which candidates to retain." width="2721" height="1002"></a>
-  <figcaption><a href="https://arxiv.org/html/2611.37076v1#S3.F1">Figure 1</a> · MFilter reranks a fixed set of XFeat candidates. Select the figure to enlarge it.</figcaption>
+  <figcaption><a href="https://arxiv.org/html/2611.37076v1#S3.F1">Figure 1</a> · A shared network evaluates both endpoints of each match. Select the diagram to enlarge it.</figcaption>
 </figure>
 
-## Results on MegaDepth1500
+## Does the ranking improve camera pose?
 
-Keeping 90% of the XFeat matches, MFilter achieved a mean pose AUC of **56.65%**, compared with **55.58%** for descriptor similarity alone. A margin-based baseline reached 56.84%. Across feature extractors, a higher inlier ratio did not always improve camera pose estimates.
+On MegaDepth1500, we compared different ways to rank the same XFeat matches. At the same target retention of 90%, MFilter improved mean pose AUC by **1.07 percentage points** over descriptor similarity. A simple margin score ranked slightly higher.
 
-<figure class="paper-figure" id="matches">
-  <a href="{{ '/images/mfilter-pairs.jpg' | relative_url }}"><img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" alt="Three pairs of images with XFeat matches above and MFilter selections below. The retained matches still cover different parts of each scene." width="3200" height="980"></a>
-  <figcaption><a href="https://arxiv.org/html/2611.37076v1#S4.F3">Figure 3</a> · XFeat (top) and MFilter (bottom) on the same three image pairs. On pair 0168 the inlier ratio rose from 52.0% to 57.3%.</figcaption>
-</figure>
+<table class="mv-results" aria-label="XFeat ranking methods on MegaDepth1500">
+  <thead>
+    <tr><th scope="col">Ranking method</th><th scope="col">Target retention</th><th scope="col">Mean pose AUC</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">All XFeat matches</th><td>100%</td><td>55.62%</td></tr>
+    <tr><th scope="row">Descriptor similarity</th><td>90%</td><td>55.58%</td></tr>
+    <tr class="mv-ours"><th scope="row">MFilter</th><td>90%</td><td>56.65%</td></tr>
+    <tr><th scope="row">Margin</th><td>90%</td><td>56.84%</td></tr>
+  </tbody>
+</table>
 
-Figures and results from [Zhu, Zhang and Cheng, MFilter (ACCV 2026)](https://arxiv.org/abs/2611.37076). See Tables 3 and 4 for the matched-count comparison and the strongest low-cost controls.
+The mean covers pose error thresholds of 5°, 10° and 20°. We keep at least 100 matches when available and all matches for smaller sets.
+
+## Where the gains stop
+
+A cleaner set of matches can still give a worse pose estimate. With ALIKED, MFilter increased the inlier ratio by 0.18 percentage points over descriptor similarity while mean pose AUC fell by 0.27 points. The inlier ratio alone tells us little about how the matches are distributed across a scene.
+
+[Read the research note on why these scores can diverge](/notes/matching-and-pose/)
+
+Figures and results from [Zhu, Zhang and Cheng, MFilter (ACCV 2026)](https://arxiv.org/abs/2611.37076). Tables 3 and 4 report the controlled comparison and the strongest low-cost alternatives.

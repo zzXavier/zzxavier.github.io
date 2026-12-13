@@ -13,6 +13,10 @@ author_profile: true
 
 <ul>{% for doc in site.publications %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endfor %}</ul>
 
+## Research notes
+
+<ul>{% for doc in site.pages %}{% if doc.research_note %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endif %}{% endfor %}</ul>
+
 ## Projects
 
 <ul>{% for doc in site.projects %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endfor %}</ul>

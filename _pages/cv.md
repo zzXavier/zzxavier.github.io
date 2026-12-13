@@ -10,7 +10,10 @@ redirect_from:
 
 <div class="cv-title">
   <h1>{{ site.name }}</h1>
-  <button id="print-cv" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save PDF</button>
+  <div class="cv-options">
+    <a href="{{ '/files/zhixiong-zhang-cv.pdf' | relative_url }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> One-page PDF</a>
+    <button id="print-cv" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
+  </div>
 </div>
 <p class="cv-contacts"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a> · <a href="{{ '/' | relative_url }}">zzxavier.github.io</a></p>
 
@@ -37,6 +40,9 @@ I tested IP-Adapter on four held-out edits. Global conditioning increased refere
 
 **[Few-step diffusion distillation](/projects/few-step-diffusion-distillation/)**<br>
 At 256 pixels on a laptop RTX 4060, I measured median latencies of 0.655 s for a four-step adapter and 2.774 s for a 20-step teacher. The adapter failed to render a bicycle on one prompt.
+
+**[A replayable image editing agent](/projects/replayable-image-editing-agent/)**<br>
+I logged 18 ComfyUI workflows to compare fixed and feedback policies. Both recovered from two injected rendering errors, but neither satisfied both editing criteria on the two normal requests.
 
 **[PokeBattle Insight](/projects/pokebattle/)**<br>
 I built a data pipeline and a FastAPI dashboard for battle statistics, using random forests for classification and K-means for clustering.

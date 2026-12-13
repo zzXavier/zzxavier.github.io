@@ -1,0 +1,37 @@
+<section class="pose-study" id="editing" aria-labelledby="pose-heading">
+  <div class="study-top">
+    <h2 id="pose-heading">Editing a pose</h2>
+    <div class="switches" role="group" aria-label="Editing example" hidden>
+      {% for example in site.data.edits %}
+        <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ example.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div aria-live="polite">
+  {% for example in site.data.edits %}
+    <figure class="study-example">
+      <div class="image-panes">
+        <div class="pose-image input">
+          <img src="{{ '/images/edits/' | append: example.photo | append: '.jpg' | relative_url }}" width="960" height="640" alt="{{ example.source_alt }}">
+          <span>Original</span>
+        </div>
+        <div class="pose-image output">
+          <img src="{{ '/images/edits/' | append: example.edit | append: '.png' | relative_url }}" width="512" height="512" alt="{{ example.edit_alt }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+          <span>Edited</span>
+        </div>
+        <input type="range" value="50" min="0" max="100" aria-label="Compare original and edited photos" hidden>
+        <span class="pose-divider" aria-hidden="true" hidden><i class="fa-solid fa-arrows-left-right"></i></span>
+      </div>
+      <figcaption><strong>{{ example.instruction }}</strong> {{ example.detail }}</figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+  <div class="study-options">
+    <button class="view-switch" type="button" aria-pressed="false" hidden><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>Drag to compare</span></button>
+    <details class="study-credit">
+      <summary>Experiment &amp; credits</summary>
+      <p>Three selected outputs from my image editing experiments, shown with shortened instructions. Each source was resized and padded before editing. The viewer hides the edge padding. These examples illustrate individual outcomes across settings.</p>
+      <p>Path scene by Joselodos, <a href="https://commons.wikimedia.org/wiki/File:Horse_posing_in_the_grass.jpg">Horse posing in the grass</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Field scene by <a href="https://www.flickr.com/photos/86089133@N00/889741978">Tania Gail</a>, <a href="https://commons.wikimedia.org/wiki/File:Wild_Horses_of_the_Outer_Banks.jpg">Wild Horses of the Outer Banks</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). The images labeled “Edited” are model-generated adaptations.</p>
+    </details>
+  </div>
+</section>
