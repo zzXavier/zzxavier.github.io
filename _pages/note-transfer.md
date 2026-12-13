@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "How far did a 16-image LoRA generalize?"
+title: "Testing how a 16-image LoRA transfers to new subjects"
 permalink: /notes/replacement-transfer/
 author_profile: true
 description: "Normalizing the loss raised the pass count from 11 to 14 on 16 training images. Both adapters failed on all 24 new images."

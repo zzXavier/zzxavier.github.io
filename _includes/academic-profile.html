@@ -3,22 +3,26 @@
     <img src="{{ '/images/' | append: site.author.avatar | relative_url }}" width="128" height="128" alt="Tabby kitten">
   </a>
   <div class="byline">
-    <strong>{{ site.title }}</strong>
+    {% unless page.url == "/" %}<strong>{{ site.title }}</strong>{% endunless %}
     <span>{{ site.author.bio }}</span>
     <span>{{ site.author.location }}</span>
   </div>
+  {% unless page.url == "/" %}
   <div class="contact">
     <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
     <a href="https://github.com/{{ site.author.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
     <a href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
     <a href="{{ '/files/zhixiong-zhang-cv.pdf' | relative_url }}" download><i class="fa-solid fa-download" aria-hidden="true"></i>CV PDF</a>
   </div>
+  {% endunless %}
 </aside>
 {% if page.url == "/" %}
-<nav class="interest-links" aria-label="Research interests">
-  <h2>Research interests</h2>
-  <a href="{{ '/projects/subject-consistent-image-editing/' | relative_url }}">Controllable editing</a>
-  <a href="{{ '/projects/few-step-diffusion-distillation/' | relative_url }}">Efficient generation</a>
-  <a href="{{ '/publication/mfilter-accv-2026/' | relative_url }}">Visual correspondence</a>
+<nav class="interest-links" aria-label="Research path">
+  <h2>Research path</h2>
+  <ol>
+    <li><a href="{{ '/publication/mfilter-accv-2026/' | relative_url }}">Visual matching</a></li>
+    <li><a href="{{ '/projects/few-step-diffusion-distillation/' | relative_url }}">Diffusion distillation</a></li>
+    <li><a href="{{ '/research/image-editing/' | relative_url }}" class="current-topic">One-step editing</a></li>
+  </ol>
 </nav>
 {% endif %}

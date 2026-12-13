@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Fewer artifacts, zero successful pose edits"
+title: "Measuring pose accuracy separately from visual quality"
 permalink: /notes/pose-control/
 author_profile: true
 description: "Changing the direction of a latent update cleared 18 severe artifact flags. All 18 outputs now showed a standing horse, despite requests to rear or graze."

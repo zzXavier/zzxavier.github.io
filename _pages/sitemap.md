@@ -19,6 +19,8 @@ author_profile: true
 
 ## Projects
 
+[One-step image editing](/research/image-editing/)
+
 <ul>{% for doc in site.projects %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endfor %}</ul>
 
 [XML sitemap](/sitemap.xml)

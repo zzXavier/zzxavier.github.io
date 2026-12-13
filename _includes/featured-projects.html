@@ -7,7 +7,7 @@
       <h3><a href="{{ entry.url | relative_url }}">{{ info.title }}</a></h3>
       <p>{{ info.summary }}</p>
       <div class="project-links">
-        <a href="{{ entry.url | relative_url }}#experiment">{% if entry.featured == 1 %}Compare metrics{% elsif entry.featured == 2 %}Replay timings{% else %}Explore outcomes{% endif %} <span aria-hidden="true">→</span></a>
+        <a href="{{ entry.url | relative_url }}#experiment">{{ info.action | escape }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>

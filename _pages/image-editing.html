@@ -1,0 +1,92 @@
+---
+layout: archive
+title: "One-step image editing"
+permalink: /research/image-editing/
+description: "Zhixiong Zhang’s controlled experiments on source captions and background drift in one-step image editing, with interactive comparisons and analysis code."
+author_profile: true
+editing_research: true
+custom_heading: true
+variants:
+  - name: Source photo
+    filename: bedroom.jpg
+    alt: "White pillows and a lamp beside a red headboard."
+  - name: "“black bed”"
+    filename: egyptian-room.png
+    alt: "With “black bed” in the source caption, a gold rectangular pillow appears under the red drapes."
+  - name: "“dark bed”"
+    filename: bed-dark.png
+    alt: "With “dark bed”, the pillow has a rounded gold pattern and a pair of narrow stripes."
+  - name: "“bed”"
+    filename: bed-omit.png
+    alt: "With the color omitted, the pillow shows a central medallion and the lamp has a patterned shade."
+---
+<article class="editing-report">
+  <a class="return-link" href="{{ '/projects/' | relative_url }}">← Projects</a>
+  <h1>{{ page.title }}</h1>
+  <p class="study-lead">How much of an image can an editor change in one step without disturbing the rest? I study this question with <a href="https://wtchengcv.github.io/">Wentao Cheng</a> at BNBU.</p>
+  <nav class="report-nav" aria-label="On this page">
+    <a href="#captions">Caption experiment</a>
+    <a href="#benchmark">Results</a>
+    <a href="#analysis">Data &amp; code</a>
+    <a href="#editing">Gallery</a>
+    <a href="#timeline">Timeline</a>
+  </nav>
+
+  <section class="block" aria-labelledby="captions">
+    <h2 class="section-heading" id="captions">What changes when one word disappears?</h2>
+    <p>I asked the model to restyle the same bedroom with ancient Egyptian motifs. In the <strong>source caption</strong>, I kept “black”, replaced it with “dark” or dropped it. The target caption, model and random seed stayed fixed.</p>
+    <figure class="caption-study" data-focus="whole">
+      <div class="switches" role="group" aria-label="Inspect the same region in all four images" hidden>
+        <button type="button" data-focus="whole" aria-pressed="true">Full image</button>
+        <button type="button" data-focus="pillow" aria-pressed="false">Pillows ×2</button>
+        <button type="button" data-focus="lamp" aria-pressed="false">Lamp ×2</button>
+      </div>
+      <div class="variant-grid">
+        {% for variant in page.variants %}
+          {% assign photo_url = '/images/edits/' | append: variant.filename | relative_url %}
+          <a href="{{ photo_url }}">
+            <span><img src="{{ photo_url }}" width="512" height="512" alt="{{ variant.alt | escape }}"></span>
+            {{ variant.name }}
+          </a>
+        {% endfor %}
+      </div>
+      <figcaption>Source caption fragments appear below each output. Open any image at full size. <a href="https://huggingface.co/SHRyu97/HATIE">HATIE</a> 13688, Ryu et al. · ChordEdit with SD-Turbo · Seed 42 · Source and adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</figcaption>
+    </figure>
+    <p>Notice how the pillow changes shape and the lampshade gains a pattern, even though the request never mentions the lamp. Across 24 exploratory edits, omitting the detail instead of rephrasing it raised the mean HATIE edit success score by 0.038. The paired 95% bootstrap interval ranged from −0.030 to +0.112, so the results don’t clearly favor either approach.</p>
+  </section>
+
+  <section class="block" id="benchmark" aria-labelledby="bench-title">
+    <h2 class="section-heading" id="bench-title">How much background detail survives?</h2>
+    <p>In a separate experiment, I ran the same 700 PIE-Bench requests on two models. Reconstructing the source revealed changes that occurred even without an edit. I tested whether subtracting that drift would protect the background.</p>
+    {% include edit-benchmark.html %}
+    <p><strong>Across all edits,</strong> drift correction reduced mean background LPIPS by 37.3% on SD-Turbo and 47.3% on SwiftBrush v2. Edited-region CLIP fell by 0.64 and 0.54 points, respectively. The size-matched comparison gave the highest background PSNR on both models.</p>
+    <p>Preserving the background by one measure can come at the cost of matching the request. I report the scores separately so the trade-off stays visible.</p>
+  </section>
+
+  <section class="block" id="analysis" aria-labelledby="analysis-title">
+    <h2 class="section-heading" id="analysis-title">Reproduce the comparison</h2>
+    <p>Download the ten task summaries for each setting, the experiment protocol and a Python script. Extract the ZIP and run <code>python reproduce.py</code> to recompute the six overall results and their differences. The script uses the Python standard library.</p>
+    <div class="resource-links">
+      <a href="{{ '/files/analysis/editing.zip' | relative_url }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> Data &amp; code (ZIP)</a>
+      <a href="https://github.com/zzXavier/zzxavier.github.io/blob/master/files/analysis/reproduce.py">Python source</a>
+      <a href="https://github.com/zzXavier/zzxavier.github.io/blob/master/_data/editbench.csv">CSV</a>
+      <a href="https://github.com/zzXavier/zzxavier.github.io/blob/master/files/analysis/protocol.md">Protocol</a>
+    </div>
+    <p class="study-footnote">This checks the arithmetic from the recorded means. Running inference requires the models and original benchmark images separately.</p>
+  </section>
+
+  {% include image-edits.html %}
+  <section class="block" aria-labelledby="timeline">
+    <h2 class="section-heading" id="timeline">Research timeline</h2>
+    <ol class="research-timeline">
+      {% assign entries = site.pages | where: 'research_note', true | sort: 'experiment_date' %}
+      {% for entry in entries %}
+        <li>
+          <time datetime="{{ entry.experiment_date }}">{{ entry.experiment_date | date: '%b %Y' }}</time>
+          <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+</article>
+<script src="{{ '/assets/js/editing-study.js' | relative_url }}" defer></script>

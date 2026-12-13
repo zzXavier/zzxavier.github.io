@@ -10,7 +10,7 @@ project_groups:
   - Software Projects
 ---
 
-<p class="demo-link"><a href="{{ '/' | relative_url }}#editing">Try the pose editing comparison <span aria-hidden="true">→</span></a></p>
+<p class="demo-link"><a href="{{ '/research/image-editing/' | relative_url }}">One-step image editing <span aria-hidden="true">→</span></a> Compare edits, inspect image details and explore results on 700 requests.</p>
 <section id="selected">
   <h2 class="section-heading">Selected experiments</h2>
   {% include featured-projects.html %}
@@ -21,7 +21,7 @@ project_groups:
   {% endfor %}
 </nav>
 {% for group in page.project_groups %}
-  <section class="block" aria-labelledby="{{ group | slugify }}">
+  <section class="block project-group" aria-labelledby="{{ group | slugify }}">
     <h2 class="section-heading" id="{{ group | slugify }}">{{ group }}</h2>
     {% assign projects = site.projects | where: "project_group", group | sort: "project_order" %}
     {% for project in projects %}

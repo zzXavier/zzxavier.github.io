@@ -1,27 +1,29 @@
 subject-consistent-image-editing:
   title: Subject consistency in image editing
-  summary: "A reference image increased similarity to the source, but less of the background matched the requested color. I compared the two effects on four held-out edits."
-  metric: Target color coverage
+  summary: "On four held-out product edits, global IP-Adapter conditioning increased similarity to the reference photo. The share of the background matching the requested color fell by 10.3 percentage points."
+  action: Compare both metrics
+  metric: Mean reference similarity
   conditions: "Four held-out requests · Same products and seeds"
-  unit: "%"
+  unit: ""
   values:
     - label: Text only
-      value: 22.7
+      value: 0.562
     - label: Global ref.
-      value: 12.4
-  detail: "The share of the background matching the request fell by 10.3 percentage points."
+      value: 0.589
+  detail: "Applying the reference to the whole image raised mean similarity by 0.027."
   alternate:
-    metric: Reference similarity
-    unit: ""
+    metric: Target color coverage
+    unit: "%"
     values:
       - label: Text only
-        value: 0.562
+        value: 22.7
       - label: Global ref.
-        value: 0.589
-    detail: "Mean similarity rose by 0.027 when the entire image received reference conditioning."
+        value: 12.4
+    detail: "The share of background pixels matching the requested color fell by 10.3 percentage points."
 few-step-diffusion-distillation:
   title: Few-step diffusion distillation
-  summary: "My four-step adapter cut median latency from 2.774 to 0.655 seconds on a laptop RTX 4060. On one prompt, the adapter left out the bicycle."
+  summary: "I trained a four-step adapter and compared it with a 20-step Stable Diffusion teacher. At 256 pixels on a laptop RTX 4060, the adapter saved 2.119 seconds per image at the median."
+  action: Replay the timings
   metric: Median latency
   conditions: "256-pixel benchmark · Laptop RTX 4060"
   unit: " s"
@@ -30,14 +32,25 @@ few-step-diffusion-distillation:
       value: 2.774
     - label: 4 steps
       value: 0.655
-replayable-image-editing-agent:
-  title: A replayable image editing agent
-  summary: "I logged 18 ComfyUI workflows to test when a retry helps. Both policies recovered from injected rendering errors, yet the two ordinary edits still missed their targets."
-  metric: "Outcomes by test"
-  conditions: "Both fixed and feedback policies"
-  unit: "/2"
+stereo-confidence-evaluation:
+  title: Confidence in stereo matching
+  summary: "On Middlebury’s Adirondack scene, a one-pixel left–right consistency check reduced RAFT-Stereo disparity error while retaining 87.8% of the pixels with valid ground truth."
+  action: Compare error and coverage
+  metric: Disparity error (pixels)
+  conditions: "RAFT-Stereo · Middlebury Adirondack"
+  unit: ""
   values:
-    - label: Recovered
-      value: 2
-    - label: Edits passed
-      value: 0
+    - label: All valid
+      value: "0.426"
+    - label: Filtered
+      value: "0.260"
+  detail: "Restricting the calculation to matches that passed the check reduced disparity error by 0.166 pixels."
+  alternate:
+    metric: Share of valid pixels
+    unit: "%"
+    values:
+      - label: All valid
+        value: 100
+      - label: Filtered
+        value: 87.8
+    detail: "The filter excluded 12.2% of pixels with valid ground truth."

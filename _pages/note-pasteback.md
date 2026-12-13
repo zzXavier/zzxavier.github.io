@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "How much of a preservation score comes from copying pixels?"
+title: "How pixel blending changes background preservation scores"
 permalink: /notes/pixel-pasteback/
 author_profile: true
 description: "Blending the original photo back into ten fixed outputs cut median background error from 3.497 to 0.073 without another model call."

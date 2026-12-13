@@ -25,7 +25,7 @@ Full scholarship for three consecutive years (RMB 300,000 in total)
 
 ## Research experience
 
-**One-step image editing** · Ongoing<br>
+**[One-step image editing](/research/image-editing/)** · Ongoing<br>
 I study how to preserve a subject’s identity in a single editing step with [Wentao Cheng](https://wtchengcv.github.io/) at BNBU.
 
 **[MFilter: Pair-Conditioned Keypoint Matchability for Lightweight Sparse Matching](/publication/mfilter-accv-2026/)**<br>

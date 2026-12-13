@@ -10,6 +10,8 @@
           {% assign active = true %}
         {% elsif page.research_note and link.url == '/notes/' %}
           {% assign active = true %}
+        {% elsif page.editing_research and link.url == '/projects/' %}
+          {% assign active = true %}
         {% elsif page.collection == 'projects' and link.url == '/projects/' %}
           {% assign active = true %}
         {% endif %}

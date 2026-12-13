@@ -1,6 +1,6 @@
 <section class="edit-gallery" id="editing" aria-labelledby="editing-heading">
   <div class="study-top">
-    <h2 id="editing-heading">One-step image editing</h2>
+    <h2 id="editing-heading">{% if page.editing_research %}Selected edits{% else %}One-step image editing{% endif %}</h2>
     <div class="switches" role="group" aria-label="Editing example" hidden>
       {% for example in site.data.edits %}
         <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="edit-{{ example.query }}">{{ example.name }}</button>
@@ -28,6 +28,7 @@
   </div>
   <div class="study-options">
     <button class="view-switch" type="button" aria-pressed="false" hidden><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>Drag to compare</span></button>
+    {% unless page.editing_research %}<a class="study-link" href="{{ '/research/image-editing/' | relative_url }}">Explore experiments <span aria-hidden="true">→</span></a>{% endunless %}
     <details class="study-credit">
       <summary>Method &amp; credits</summary>
       <p>Selected outputs from my ChordEdit experiments with SD-Turbo. Each edit used the original caption pair, seed 42 and two model evaluations in one editing step. Captions here summarize the requests.</p>

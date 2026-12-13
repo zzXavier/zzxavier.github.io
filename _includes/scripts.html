@@ -1,6 +1,6 @@
 {% if page.plotly %}<script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>{% endif %}
 
-{% if page.url == "/" or page.featured %}<script src="{{ '/assets/js/research.js' | relative_url }}" defer></script>{% endif %}
+{% if page.url == "/" or page.featured or page.research_interactive or page.editing_research %}<script src="{{ '/assets/js/research.js' | relative_url }}" defer></script>{% endif %}
 
 {% include analytics.html %}
 

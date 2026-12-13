@@ -4,14 +4,14 @@ project_group: "Image Generation and Evaluation"
 project_order: 3
 featured: 2
 redirect_from: /notes/missing-bicycle/
-description: "A four-step adapter, a 20-step teacher and a bicycle that went missing."
+description: "I measured end-to-end latency and checked prompt fidelity for a four-step adapter and a 20-step Stable Diffusion teacher on a laptop RTX 4060."
 ---
 
-I measured end-to-end latency, peak memory use and image quality across three step counts with a Stable Diffusion teacher, a public consistency adapter and a locally trained adapter.
+I trained a diffusion adapter to generate images in fewer steps on a laptop GPU. I measured end-to-end latency, peak memory use and image quality across three step counts using a Stable Diffusion teacher, a public consistency adapter and my local adapter.
 
 ## Experiment
 
-How much time did four-step sampling save on my laptop? The chart compares two measured medians. Replay the bars to see how long each run took.
+I timed generation at 256 pixels on a laptop RTX 4060. The bars replay the median time per image for two configurations at real speed.
 
 <div class="experiment timing-demo" data-timings>
   {% include experiment-chart.html project=page %}
@@ -21,8 +21,8 @@ How much time did four-step sampling save on my laptop? The chart compares two m
   </div>
 </div>
 
-The four-step local adapter took 0.655 seconds per image, down from 2.774 seconds for the 20-step teacher. That saved 2.119 seconds at the median on a laptop RTX 4060 at 256 pixels. This comparison changes both the adapter and the step count.
+The four-step adapter took **0.655 seconds** per image at the median, compared with **2.774 seconds** for the 20-step teacher. Both the adapter and the step count changed, so the 2.119-second difference measures their combined effect.
 
 ## The missing bicycle
 
-On one prompt, the local adapter left out the bicycle. A timing benchmark would count that image as a completed run. For someone who asked for a bicycle, it would mean trying again.
+One prompt called for a bicycle. The four-step adapter finished the render but left the bicycle out of the image. The latency figures measure one render. Estimating the time to get an acceptable image would also require counting retries.

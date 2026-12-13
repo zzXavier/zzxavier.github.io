@@ -12,20 +12,17 @@ redirect_from:
 
 <div class="introduction">
   <h1>Zhixiong <span>(Xavier)</span> Zhang</h1>
-  <p>I’m a computer science undergraduate at <a href="#education">Beijing Normal-Hong Kong Baptist University</a> (BNBU). I work with <a href="https://wtchengcv.github.io/">Wentao Cheng</a> on <strong>one-step image editing</strong>, studying how to change a scene while keeping the subject recognizable.</p>
-  <p>I’m a <strong>co-first author</strong> of <a href="#mfilter"><strong>MFilter (ACCV 2026)</strong></a>, which ranks matches between two views of a scene.</p>
+  <p>I’m a computer science undergraduate at <a href="#education">Beijing Normal-Hong Kong Baptist University</a>. With <a href="https://wtchengcv.github.io/">Wentao Cheng</a>, I study how to <a href="{{ '/research/image-editing/' | relative_url }}"><strong>edit an image in one step</strong></a> while preserving details outside the edit.</p>
+  <p>I’m a <strong>co-first author</strong> of <a href="#mfilter"><strong>MFilter (ACCV 2026)</strong></a>, which ranks feature matches between images.</p>
+  <nav class="intro-actions" aria-label="Profile links">
+    <a href="{{ '/files/zhixiong-zhang-cv.pdf' | relative_url }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> CV <span>(PDF)</span></a>
+    <a href="https://github.com/{{ site.author.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+    <a href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+    <a href="#mfilter">Publications <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+  </nav>
 </div>
 
 {% include image-edits.html %}
-
-<section class="news block" aria-labelledby="news">
-  <h2 class="section-heading" id="news">News</h2>
-  <ul class="updates">
-    <li><time datetime="2026-12-16">Dec 2026</time><span>MFilter is on the <a href="https://accv2026.org/conference-program/">ACCV 2026 program</a> as poster <strong>P1-56</strong> on December 16.</span></li>
-    <li><time datetime="2026">2026</time><span>I received a <a href="#education">full scholarship at BNBU</a> for the third consecutive year.</span></li>
-    <li><time datetime="2026">2026</time><span>I won <strong>National Second Prize</strong> in the 17th Lanqiao Cup, C++ Group.</span></li>
-  </ul>
-</section>
 
 <section class="block featured-paper" aria-labelledby="mfilter">
   <div class="section-line">
@@ -38,6 +35,7 @@ redirect_from:
       <p class="venue"><strong>ACCV 2026</strong><span>Co-first author</span></p>
       <h3><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h3>
       {% include paper-authors.html %}
+      <p class="result-line">On MegaDepth1500, MFilter raised mean pose AUC from 55.58% to 56.65% over descriptor similarity at the same 90% target retention of XFeat matches.</p>
       {% include paper-links.html paper=paper %}
     </div>
     {% include match-viewer.html compact=true %}
@@ -46,10 +44,17 @@ redirect_from:
 
 <section class="block" id="research">
   <div class="section-line">
-    <h2>Selected research projects</h2>
+    <h2>Selected projects</h2>
     <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
   </div>
   {% include featured-projects.html %}
+</section>
+
+<section class="block news" aria-labelledby="news">
+  <h2 class="section-heading" id="news">News</h2>
+  <ul class="updates">
+    <li><time datetime="2026-12-16">16 Dec 2026</time><span>MFilter is scheduled for the <a href="https://accv2026.org/conference-program/">ACCV 2026 poster session</a> as <strong>P1-56</strong>.</span></li>
+  </ul>
 </section>
 
 <section class="block" id="education">
@@ -73,5 +78,5 @@ redirect_from:
     <h2>Research notes</h2>
     <a href="{{ '/notes/' | relative_url }}">All notes <span aria-hidden="true">→</span></a>
   </div>
-  {% include notes-list.html %}
+  {% include notes-list.html compact=true %}
 </section>

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "How the baseline changed the verdict on mask expansion"
+title: "Why the baseline matters in mask expansion"
 permalink: /notes/edge-controls/
 author_profile: true
 description: "At the edge of an edit, attention guidance preserved more background than a uniform update of equal strength. A simple expansion of equal area did better still."

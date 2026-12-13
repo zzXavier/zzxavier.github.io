@@ -7,16 +7,16 @@ redirect_from: /notes/subject-consistency/
 description: "Testing whether IP-Adapter preserves the product and still delivers the requested background."
 ---
 
-I wanted to change the background of a product photo without changing the product itself. If the output looked more like the reference, had the edit actually improved?
+I wanted to change the background of a product photo while keeping the product recognizable. A high similarity score could also reward an editor for leaving the original background intact. I measured how much of the background took on the requested color as a second check.
 
 ## Experiment
 
-I compared text-only editing with global and masked IP-Adapter conditioning. The two comparisons below use the same products and seeds across four held-out requests. Switch metrics to see how the answer depends on what counts as a successful edit.
+I tested text-only editing, global IP-Adapter conditioning and masked IP-Adapter conditioning. The plots compare the first two settings on four held-out requests. I kept the product and random seed fixed within each pair.
 
 <div class="experiment" data-comparison>
   <div class="switches" role="group" aria-label="Metric" hidden>
-    <button type="button" aria-pressed="true">Background color</button>
-    <button type="button" aria-pressed="false">Subject similarity</button>
+    <button type="button" aria-pressed="true">Reference similarity</button>
+    <button type="button" aria-pressed="false">Background color</button>
   </div>
   <div aria-live="polite">
     <div data-result>
@@ -32,4 +32,6 @@ I compared text-only editing with global and masked IP-Adapter conditioning. The
 
 ## What changed?
 
-On these requests, global conditioning improved mean reference similarity from 0.562 to 0.589 while background color coverage fell from 22.7% to 12.4%. These averages leave open whether the same individual edits drove both changes.
+Mean reference similarity rose from **0.562 to 0.589**, while target color coverage fell from **22.7% to 12.4%**. The averages leave open whether the same individual edits drove both changes.
+
+In a [separate background editing experiment](/projects/product-background-editing/), I tested what happens when the product itself defines the region to preserve.
