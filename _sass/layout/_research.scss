@@ -1,6 +1,4 @@
 /* Shared identity and navigation */
-.wordmark { display:flex; align-items:center; gap:11px; }
-.wordmark img { width:32px; height:32px; }
 .contact,.byline { font-variant-numeric:tabular-nums; }
 .interest-links { padding-top:21px; margin:22px 0 0; border-top:1px solid var(--rule); }
 .interest-links h2 { font:600 14px/1.45 Inter, sans-serif; letter-spacing:0; margin:0 0 9px; }
@@ -13,8 +11,8 @@
 .introduction p a:hover { text-decoration-color:currentColor; }
 .back-to-top i { margin-right:4px; }
 
-/* Input and output photographs keep the same landscape viewport. */
-.pose-study { margin:24px 0 0; }
+/* Both gallery images are full, aligned 512px squares. */
+.edit-gallery { margin:24px 0 0; }
 .study-top,.switches,.study-options,.view-switch,.timing-control,.project-links,.cv-options {
   display:flex; align-items:center; gap:12px; flex-wrap:wrap;
 }
@@ -25,12 +23,11 @@
 .switches button[aria-pressed=true] { color:var(--accent); border-color:currentColor; font-weight:640; }
 .switches button:hover { color:var(--ink); }
 .image-panes { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; isolation:isolate; }
-.pose-image { position:relative; overflow:hidden; border-radius:6px; background:var(--tint); aspect-ratio:3/2; }
-.pose-image img { width:100%; }
-.pose-image span { position:absolute; left:10px; top:10px; font-size:12px; font-weight:550; background:rgba(9,26,38,.82); color:white; padding:2px 9px; border-radius:3px; }
-/* The model ran on a 512px padded square with 480 x 320 pixels of image content. */
-.pose-image.output img { position:absolute; max-width:none; width:106.666667%; left:-3.333333%; top:-30%; }
-.study-example figcaption { font-size:14px; line-height:1.58; margin-top:11px; }
+.edit-frame,.pose-image { position:relative; overflow:hidden; border-radius:6px; background:var(--tint); }
+.edit-frame { aspect-ratio:1; }
+.edit-frame img,.pose-image img { width:100%; }
+.edit-frame span { position:absolute; left:10px; top:10px; font-size:12px; font-weight:550; background:rgba(9,26,38,.82); color:white; padding:2px 9px; border-radius:3px; }
+.study-example figcaption { font-size:15px; line-height:1.5; color:var(--ink); font-weight:520; margin-top:12px; }
 .study-options { margin-top:9px; font-size:13px; justify-content:space-between; align-items:baseline; }
 .view-switch { gap:7px; color:var(--blue); font-weight:580; padding:4px 0; }
 .study-credit { color:var(--muted); }
@@ -38,18 +35,18 @@
 .study-credit summary:hover { color:var(--accent); }
 .study-credit p { margin-top:8px; }
 .study-credit[open] { flex:1 1 55%; }
-.overlay .image-panes { display:block; max-width:535px; margin:auto; }
+.overlay .image-panes { display:block; max-width:512px; margin:auto; }
 .overlay .input { z-index:1; clip-path:inset(0 calc(100% - var(--split)) 0 0); }
 .overlay .output { position:absolute; inset:0; }
 .overlay .output span { left:auto; right:10px; }
 .image-panes:focus-within { outline:2px solid var(--accent); outline-offset:3px; }
 .image-panes input { position:absolute; inset:0; cursor:ew-resize; width:100%; height:100%; margin:0; opacity:0; z-index:3; touch-action:pan-y; }
-.pose-divider { position:absolute; left:var(--split); top:0; bottom:0; width:2px; background:white; margin-left:-1px; z-index:2; pointer-events:none; box-shadow:0 0 4px #333; }
-.pose-divider i { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; border-radius:50%; color:#152c3b; box-shadow:0 1px 6px #4448; font-size:17px; padding:10px; }
+.edit-divider { position:absolute; left:var(--split); top:0; bottom:0; width:2px; background:white; margin-left:-1px; z-index:2; pointer-events:none; box-shadow:0 0 4px #333; }
+.edit-divider i { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; border-radius:50%; color:#152c3b; box-shadow:0 1px 6px #4448; font-size:17px; padding:10px; }
 .study-example + .study-example { margin-top:16px; }
 .js .study-example + .study-example { margin-top:0; }
-.pose-study [hidden],.experiment [hidden] { display:none; }
-.pose-study .view-switch { min-height:34px; }
+.edit-gallery [hidden],.experiment [hidden] { display:none; }
+.edit-gallery .view-switch { min-height:34px; }
 
 /* Timeline, publication and projects */
 .updates,.honors { list-style:none; padding:0; }
@@ -124,7 +121,6 @@
   .contact { gap:12px; }
 }
 @media (max-width:650px) {
-  .wordmark img { width:27px; height:27px; }
   .interest-links { display:none; }
   .contact a[download] { display:none; }
   .home-page #main { margin-top:20px; }
@@ -133,9 +129,9 @@
   .switches { font-size:13px; gap:13px; }
   .switches button { min-height:38px; }
   .study-example figcaption { font-size:14px; }
-  .pose-image span { top:4px; left:4px; font-size:10px; padding:1px 5px; }
+  .edit-frame span { top:4px; left:4px; font-size:10px; padding:1px 5px; }
   .image-panes { gap:4px; }
-  .pose-image { border-radius:4px; }
+  .edit-frame,.pose-image { border-radius:4px; }
   .study-credit[open] { flex-basis:100%; }
   .study-credit[open] summary { text-align:left; }
   .study-options { gap:6px; }

@@ -7,8 +7,5 @@ permalink: /images/manifest.json
   "short_name": {{ site.title | jsonify }},
   "description": {{ site.description | jsonify }},
   "start_url": {{ "/" | relative_url | jsonify }},
-  "lang": {{ site.locale | default: "en" | jsonify }},
-  "icons": [
-    {"src": "{{ '/images/xz.svg' | relative_url }}", "sizes": "any", "type": "image/svg+xml"}
-  ]
+  "lang": {{ site.locale | default: "en" | jsonify }}
 }

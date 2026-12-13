@@ -18,7 +18,9 @@
 .note-figure { margin:28px 0; break-inside:avoid; }
 .note-figure figcaption { margin-top:12px; font-size:13px; }
 .note-triptych { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.note-triptych .pose-image { display:block; }
+.note-triptych .pose-image { display:block; aspect-ratio:3/2; }
+/* In this pose experiment, only the central 480 x 320 area of each square is unpadded. */
+.note-triptych .pose-image.output img { position:absolute; max-width:none; width:106.666667%; left:-3.333333%; top:-30%; }
 .note-triptych span { display:block; color:var(--ink); font-size:13px; font-weight:560; margin-top:6px; }
 .note-triptych a:hover { outline:2px solid var(--accent); outline-offset:2px; }
 .transfer-group + .transfer-group { margin-top:18px; }

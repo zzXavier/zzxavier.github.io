@@ -16,7 +16,7 @@
 
   document.querySelectorAll('[data-comparison]').forEach(section => switchPanels(section, '[data-result]'));
 
-  document.querySelectorAll('.pose-study').forEach(study => {
+  document.querySelectorAll('.edit-gallery').forEach(study => {
     switchPanels(study, '.study-example');
     const toggle = study.querySelector('.view-switch');
     const panes = study.querySelectorAll('.image-panes');
@@ -37,7 +37,7 @@
       toggle.querySelector('span').textContent = overlay ? 'Side by side' : 'Drag to compare';
       panes.forEach(pane => {
         pane.querySelector('input').hidden = !overlay;
-        pane.querySelector('.pose-divider').hidden = !overlay;
+        pane.querySelector('.edit-divider').hidden = !overlay;
         sync(pane);
       });
       if (overlay) study.querySelector('.study-example:not([hidden]) input').focus({ preventScroll: true });

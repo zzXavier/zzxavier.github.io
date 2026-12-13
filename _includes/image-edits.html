@@ -1,0 +1,37 @@
+<section class="edit-gallery" id="editing" aria-labelledby="editing-heading">
+  <div class="study-top">
+    <h2 id="editing-heading">One-step image editing</h2>
+    <div class="switches" role="group" aria-label="Editing example" hidden>
+      {% for example in site.data.edits %}
+        <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="edit-{{ example.query }}">{{ example.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div aria-live="polite">
+    {% for example in site.data.edits %}
+      <figure class="study-example" id="edit-{{ example.query }}">
+        <div class="image-panes">
+          <div class="edit-frame input">
+            <img src="{{ '/images/edits/' | append: example.photo | append: '.jpg' | relative_url }}" width="512" height="512" alt="{{ example.source_alt | escape }}"{% unless forloop.first %} fetchpriority="low"{% endunless %}>
+            <span>Original</span>
+          </div>
+          <div class="edit-frame output">
+            <img src="{{ '/images/edits/' | append: example.edit | append: '.png' | relative_url }}" width="512" height="512" alt="{{ example.edit_alt | escape }}"{% unless forloop.first %} fetchpriority="low"{% endunless %}>
+            <span>Edited</span>
+          </div>
+          <input type="range" value="50" min="0" max="100" aria-label="Compare original and edited photos" aria-describedby="prompt-{{ example.query }}" hidden>
+          <span class="edit-divider" aria-hidden="true" hidden><i class="fa-solid fa-arrows-left-right"></i></span>
+        </div>
+        <figcaption id="prompt-{{ example.query }}">{{ example.instruction | escape }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <div class="study-options">
+    <button class="view-switch" type="button" aria-pressed="false" hidden><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>Drag to compare</span></button>
+    <details class="study-credit">
+      <summary>Method &amp; credits</summary>
+      <p>Selected outputs from my ChordEdit experiments with SD-Turbo. Each edit used the original caption pair, seed 42 and two model evaluations in one editing step. Captions here summarize the requests.</p>
+      <p>Source images and prompts from <a href="https://huggingface.co/SHRyu97/HATIE">HATIE</a> (<a href="https://github.com/SuhoRyu/HATIE">Ryu et al., CVPR 2025</a>), queries {% for example in site.data.edits %}{{ example.query }}{% unless forloop.last %}, {% endunless %}{% endfor %}. The originals and their model-generated adaptations are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</p>
+    </details>
+  </div>
+</section>

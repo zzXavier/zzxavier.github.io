@@ -49,4 +49,4 @@ Every case that both reviews initially flagged as damaged became a standing hors
 
 A separate check kept the original direction and halved the correction. Five outputs received a damage flag from one review and none received flags from both. The reviews agreed on 4 standing horses and 2 successful actions out of 32. Halving the correction changes the distances, so I kept this check separate from the matched comparison.
 
-I stopped testing additional directions on this set. The next question is whether the moving body part actually leaves its original position while the rest of the scene stays put. The [homepage examples](/#editing) show individual outcomes from other settings.
+I stopped testing additional directions on this set. The next question is whether the moving body part actually leaves its original position while the rest of the scene stays put. The [homepage examples](/#editing) cover different tasks, including object replacement and style transfer.

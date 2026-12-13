@@ -16,7 +16,7 @@ redirect_from:
   <p>I’m a <strong>co-first author</strong> of <a href="#mfilter"><strong>MFilter (ACCV 2026)</strong></a>, which ranks matches between two views of a scene.</p>
 </div>
 
-{% include pose-study.html %}
+{% include image-edits.html %}
 
 <section class="news block" aria-labelledby="news">
   <h2 class="section-heading" id="news">News</h2>

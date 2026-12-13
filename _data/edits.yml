@@ -1,21 +1,21 @@
-- name: Rear up
-  photo: path
-  edit: rear
-  instruction: "Raise both front hooves."
-  detail: "The pose changes, but so does the scene. A bridle and a wooden rail appear."
-  source_alt: "A brown horse with a white blaze standing on a grassy path."
-  edit_alt: "A horse lifts its front legs over a new wooden rail. A bridle appears on its head."
-- name: Graze
-  photo: field
-  edit: graze
-  instruction: "Lower the muzzle to the grass."
-  detail: "The muzzle reaches the grass. The horse also turns to face the opposite direction, and a white patch appears on its flank."
-  source_alt: "A bay horse facing left, standing on grass."
-  edit_alt: "The horse grazes facing right, with a new white patch and taller grass."
-- name: Missed pose
-  photo: path
-  edit: standing
-  instruction: "Lower the muzzle to the grass."
-  detail: "The grassy path is still recognizable, but the horse keeps its head up. A similar scene can conceal a failed edit."
-  source_alt: "A brown horse with a white blaze standing on a grassy path."
-  edit_alt: "The horse remains upright with its head above the grass despite the grazing instruction."
+- name: Replace
+  photo: clock
+  edit: umbrella
+  query: 123611
+  instruction: "Replace the clock with a blue umbrella."
+  source_alt: "A blue clock with gold Roman numerals mounted on a stone wall."
+  edit_alt: "An open blue umbrella in place of the clock against the stone wall."
+- name: Add
+  photo: desk
+  edit: chair
+  query: 51759
+  instruction: "Add a chair at the computer desk."
+  source_alt: "A desk with a monitor, a white keyboard and a printer."
+  edit_alt: "A black mesh chair in front of the keyboard."
+- name: Restyle
+  photo: bedroom
+  edit: egyptian-room
+  query: 13688
+  instruction: "Restyle the bedroom with ancient Egyptian motifs."
+  source_alt: "A bed with white pillows, a red headboard and a breakfast tray."
+  edit_alt: "A bedroom with red drapes, gold wall patterns and decorative bedding."
