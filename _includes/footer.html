@@ -1,5 +1,4 @@
-{% include base_path %}
-
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}
+<div class="site-width bottom-line">
+  <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
 </div>

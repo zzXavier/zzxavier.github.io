@@ -11,8 +11,8 @@ locale: "en-US"
 site_theme: "default"
 title: "Xavier Zhang"
 title_separator: "-"
-name: &name "Xavier Zhang"
-description: &description "Xavier Zhang — Computer Vision and Generative Models at BNBU"
+name: &name "Zhixiong (Xavier) Zhang"
+description: &description "Zhixiong (Xavier) Zhang studies one-step image editing and sparse feature matching at BNBU."
 url: "https://zzxavier.github.io"
 baseurl: ""   # Empty for a root GitHub Pages repository.
 repository: "zzxavier/zzxavier.github.io"
@@ -23,13 +23,13 @@ repository: "zzxavier/zzxavier.github.io"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             : "Xavier Zhang"
+  name             : *name
   pronouns         : "he/him"  
-  bio              : "BNBU CST undergraduate | Computer Vision · One-Step Image Editing"
+  bio              : "Computer Science, BNBU"
   location         : "Zhuhai, China"
-  employer         : "Beijing Normal-Hong Kong Baptist University (BNBU)"
+  employer         : "BNBU"
   uri              :
-  email            :
+  email            : "u430026285@mail.bnbu.edu.cn"
 
   # Academic websites
   academia         : # URL
@@ -256,8 +256,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
   # _projects
   - scope:
       path: ""
@@ -265,8 +265,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
 
 
 # Sass/SCSS

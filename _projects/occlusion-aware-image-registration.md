@@ -9,9 +9,3 @@ I implemented nonrigid registration for partially occluded images, compared it w
 ## Experiment
 
 Three held-out photographs supplied 18 controlled deformations with known correspondence and occlusion. Adding mask weights to VoxelMorph training reduced displacement error within occluded regions relative to the unmasked model. Farnebäck optical flow achieved the lowest overall mean landmark error.
-
-[View the measured results](https://github.com/zzXavier/occlusion-aware-image-registration/blob/main/results/summary.csv)
-
-## Repository
-
-[View on GitHub](https://github.com/zzXavier/occlusion-aware-image-registration)

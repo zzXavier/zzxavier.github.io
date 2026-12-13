@@ -26,6 +26,15 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
+          {% if page.collection == "projects" %}
+            {% if page.featured %}
+              <a href="{{ '/projects/' | relative_url }}#selected" class="return-link">← Selected experiments</a>
+            {% else %}
+              <a href="{{ '/projects/' | relative_url }}#{{ page.project_group | slugify }}" class="return-link">← {{ page.project_group }}</a>
+            {% endif %}
+          {% elsif page.collection == "publications" %}
+            <a href="{{ '/publications/' | relative_url }}" class="return-link">← Publications</a>
+          {% endif %}
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
@@ -34,7 +43,9 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.collection == 'teaching' %}
+        {% if page.custom_venue %}
+          {% include paper-authors.html %}
+        {% elsif page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.pub_status %}
           <p><i>{{ page.venue }}</i> — {{ page.pub_status }} </p>
@@ -87,7 +98,11 @@ layout: default
 
       {% if page.share %}{% include social-share.html %}{% endif %}
 
-      {% include post_pagination.html %}
+      {% if page.collection == 'projects' %}
+        <a class="return-link project-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
+      {% else %}
+        {% include post_pagination.html %}
+      {% endif %}
     </div>
 
     {% if site.comments.provider and page.comments %}

@@ -1,0 +1,22 @@
+subject-consistent-image-editing:
+  title: Subject consistency in image editing
+  summary: "Adding a reference image improved subject similarity from 0.562 to 0.589, but less of the background matched the requested color across four held-out edits."
+  metric: Target color coverage
+  conditions: "Four held-out requests · Same products and seeds"
+  unit: "%"
+  values:
+    - label: Text only
+      value: 22.7
+    - label: Global ref.
+      value: 12.4
+few-step-diffusion-distillation:
+  title: Few-step diffusion distillation
+  summary: "I compared a four-step adapter with a 20-step teacher on a laptop RTX 4060. The adapter ran faster but failed to render a bicycle on one prompt."
+  metric: Median latency
+  conditions: "256-pixel benchmark · Laptop RTX 4060"
+  unit: " s"
+  values:
+    - label: 20 steps
+      value: 2.774
+    - label: 4 steps
+      value: 0.655

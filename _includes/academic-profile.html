@@ -1,0 +1,15 @@
+<aside class="profile" aria-label="Author information">
+  <a class="portrait" href="{{ '/' | relative_url }}" aria-label="About {{ site.name }}">
+    <img src="{{ '/images/' | append: site.author.avatar | relative_url }}" width="128" height="128" alt="Tabby kitten">
+  </a>
+  <div class="byline">
+    <strong>{{ site.title }}</strong>
+    <span>{{ site.author.bio }}</span>
+    <span>{{ site.author.location }}</span>
+  </div>
+  <div class="contact">
+    <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+    <a href="https://github.com/{{ site.author.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    <a href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
+  </div>
+</aside>

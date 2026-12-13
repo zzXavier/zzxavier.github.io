@@ -1,0 +1,11 @@
+{% assign featured = site.projects | where_exp: "entry", "entry.featured != nil" | sort: "featured" %}
+{% for entry in featured %}
+  {% assign info = site.data.highlights[entry.slug] %}
+  <article class="project-row">
+    {% include experiment-chart.html project=entry %}
+    <div>
+      <h3><a href="{{ entry.url | relative_url }}">{{ info.title }} <span aria-hidden="true">↗</span></a></h3>
+      <p>{{ info.summary }}</p>
+    </div>
+  </article>
+{% endfor %}

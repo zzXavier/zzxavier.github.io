@@ -8,10 +8,4 @@ I compared supervised fine-tuning with direct preference optimization (DPO) and 
 
 ## Experiment
 
-I trained SFT and DPO adapters for 64 updates on the same 24 prompts. On 12 held-out image pairs, the base model and SFT agreed with the human preference nine times each, and DPO agreed seven times. The repository includes the pairwise scores and the examples where the methods disagreed.
-
-[View the measured results](https://github.com/zzXavier/diffusion-preference-alignment/blob/main/results/summary.csv)
-
-## Repository
-
-[View on GitHub](https://github.com/zzXavier/diffusion-preference-alignment)
+I trained SFT and DPO adapters for 64 updates on the same 24 prompts. On 12 held-out image pairs, the base model and SFT agreed with the human preference nine times each, and DPO agreed seven times. I also checked the individual pairs where the rankings disagreed.

@@ -8,10 +8,4 @@ I implemented a reinforcement learning loop for image generation and examined ho
 
 ## Experiment
 
-The experiments compare a frozen base, best-of-four reranking and two DDPO policies. On three held-out prompts, reranking had the highest mean preference reward. The repository reports requested-color coverage and candidate diversity alongside the reward and provides the policy-update traces.
-
-[View the measured results](https://github.com/zzXavier/diffusion-rl-reward-analysis/blob/main/results/summary.csv)
-
-## Repository
-
-[View on GitHub](https://github.com/zzXavier/diffusion-rl-reward-analysis)
+The experiments compare a frozen base, best-of-four reranking and two DDPO policies. On three held-out prompts, reranking had the highest mean preference reward. I also measured how much of each image matched the requested color and how much the candidates varied.

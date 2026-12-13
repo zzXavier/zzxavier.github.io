@@ -10,20 +10,26 @@ project_groups:
   - Software Projects
 ---
 
-<nav aria-label="Project categories">
-  <ul>
-    {% for group in page.project_groups %}
-      <li><a href="#{{ group | slugify }}">{{ group | escape }}</a></li>
-    {% endfor %}
-  </ul>
+<section id="selected">
+  <h2 class="section-heading">Selected experiments</h2>
+  {% include featured-projects.html %}
+</section>
+<nav aria-label="Project categories" class="categories">
+  {% for group in page.project_groups %}
+    <a href="#{{ group | slugify }}">{{ group }}</a>
+  {% endfor %}
 </nav>
-
 {% for group in page.project_groups %}
-  <section aria-labelledby="{{ group | slugify }}">
-    <h2 class="archive__subtitle" id="{{ group | slugify }}">{{ group | escape }}</h2>
+  <section class="block" aria-labelledby="{{ group | slugify }}">
+    <h2 class="section-heading" id="{{ group | slugify }}">{{ group }}</h2>
     {% assign projects = site.projects | where: "project_group", group | sort: "project_order" %}
-    {% for post in projects %}
-      {% include archive-single.html %}
+    {% for project in projects %}
+      {% unless project.featured %}
+        <article class="project-item">
+          <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+          <p>{{ project.description | default: project.excerpt | strip_html | strip_newlines }}</p>
+        </article>
+      {% endunless %}
     {% endfor %}
   </section>
 {% endfor %}

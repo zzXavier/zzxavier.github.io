@@ -1,0 +1,13 @@
+<article class="paper-row">
+  <a href="{{ include.paper.url | relative_url }}#matches" class="pair-preview" aria-label="View Figure 3 comparing XFeat and MFilter">
+    {% comment %}Show the two corresponding panels in column (a) of Fig. 3. The full figure is on the paper page.{% endcomment %}
+    <span class="panel baseline"><img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" alt="XFeat matches on image pair 0168" width="3200" height="980"><span>XFeat</span></span>
+    <span class="panel filtered"><img src="{{ '/images/mfilter-pairs.jpg' | relative_url }}" alt="MFilter matches on the same image pair" width="3200" height="980"><span>MFilter</span></span>
+  </a>
+  <div class="paper-copy">
+    <p class="venue"><strong>ACCV 2026</strong><span>Co-first author</span></p>
+    <h{{ include.level }}><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title }}</a></h{{ include.level }}>
+    {% include paper-authors.html %}
+    {% include paper-links.html paper=include.paper summary=true %}
+  </div>
+</article>
