@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://zzxavier.github.io/sitemap.xml
