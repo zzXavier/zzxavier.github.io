@@ -66,7 +66,7 @@
 .education-row img { background:#fff; border-radius:4px; }
 [data-theme=dark] .education-row img { padding:7px; }
 .degree span { white-space:nowrap; }
-.project-links,.demo-link,.template-link { font-size:14px; font-weight:540; }
+.project-links,.demo-link { font-size:14px; font-weight:540; }
 .project-links { margin-top:10px; gap:8px 18px; }
 .project-links a,.view-switch,.cv-options a { text-decoration:none; }
 .demo-link { margin:-6px 0 28px; }
@@ -89,7 +89,6 @@
 .cv-options a:hover { text-decoration:underline; }
 
 /* Short research essays */
-.notes-lead { font:normal 21px/1.5 var(--serif); color:var(--muted); max-width:58ch; }
 .note-item { position:relative; padding-right:32px; }
 .note-item + .note-item { border-top:1px solid var(--rule); padding-top:19px; margin-top:18px; }
 .note-item p { font-size:15px; margin-top:5px; max-width:74ch; }
@@ -106,7 +105,6 @@
 }
 .note-page td,.note-page th { border-bottom:1px solid var(--rule); padding:10px 13px; }
 .note-page th { font-weight:600; color:var(--ink); background:var(--tint); }
-.template-link { margin-top:32px; color:var(--muted); font-weight:400; }
 @media (prefers-reduced-motion:no-preference) {
   a,button,.note-item a::after { transition:color .16s, border-color .16s, transform .16s; }
   .note-item:hover a::after { transform:translateX(3px); }

@@ -8,7 +8,6 @@
       <p>{{ info.summary }}</p>
       <div class="project-links">
         <a href="{{ entry.url | relative_url }}#experiment">{% if entry.featured == 1 %}Compare metrics{% elsif entry.featured == 2 %}Replay timings{% else %}Explore outcomes{% endif %} <span aria-hidden="true">→</span></a>
-        {% if info.note %}<a href="{{ info.note | relative_url }}">Research note</a>{% endif %}
       </div>
     </div>
   </article>

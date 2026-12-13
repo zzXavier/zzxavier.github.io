@@ -19,7 +19,6 @@ subject-consistent-image-editing:
       - label: Global ref.
         value: 0.589
     detail: "Mean similarity rose by 0.027 when the entire image received reference conditioning."
-  note: /notes/subject-consistency/
 few-step-diffusion-distillation:
   title: Few-step diffusion distillation
   summary: "My four-step adapter cut median latency from 2.774 to 0.655 seconds on a laptop RTX 4060. On one prompt, the adapter left out the bicycle."
@@ -31,7 +30,6 @@ few-step-diffusion-distillation:
       value: 2.774
     - label: 4 steps
       value: 0.655
-  note: /notes/missing-bicycle/
 replayable-image-editing-agent:
   title: A replayable image editing agent
   summary: "I logged 18 ComfyUI workflows to test when a retry helps. Both policies recovered from injected rendering errors, yet the two ordinary edits still missed their targets."

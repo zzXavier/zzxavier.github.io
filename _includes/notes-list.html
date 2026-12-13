@@ -1,8 +1,9 @@
-{% assign notes = site.pages | where: "research_note", true | sort: "path" %}
+{% assign notes = site.pages | where: "research_note", true | sort: "experiment_date" | reverse %}
 <div class="notes-list">
   {% for note in notes %}
     {% unless page.url == note.url %}
       <article class="note-item">
+        <div class="note-meta"><time datetime="{{ note.experiment_date }}">{{ note.experiment_date | date: "%b %Y" }}</time><span>{{ note.topic }}</span></div>
         <h3><a href="{{ note.url | relative_url }}" aria-label="{{ note.title | escape }}">{{ note.title | escape }}</a></h3>
         <p>{{ note.description | escape }}</p>
       </article>

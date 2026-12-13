@@ -1,0 +1,16 @@
+<figure class="note-figure effect-plot">
+  <strong>Change in background error</strong>
+  <p>Attention minus each comparison · LPIPS × 1,000</p>
+  {% comment %}The common horizontal scale runs from -1.2 to 1.2. A negative difference favors attention.{% endcomment %}
+  {% for row in page.contrasts %}
+    <div class="effect-row">
+      <div class="effect-label"><span>{{ row.control }}</span><span><b>{% if row.low > 0 %}+{% endif %}{{ row.estimate }}</b> [{{ row.low }}, {{ row.high }}]</span></div>
+      <div class="effect-range" aria-hidden="true">
+        <div class="effect-line" style="left:{{ row.low | plus: 1.2 | times: 100.0 | divided_by: 2.4 | round: 3 }}%;right:{{ 1.2 | minus: row.high | times: 100.0 | divided_by: 2.4 | round: 3 }}%"></div>
+        <span style="left:{{ row.estimate | plus: 1.2 | times: 100.0 | divided_by: 2.4 | round: 3 }}%"></span>
+      </div>
+    </div>
+  {% endfor %}
+  <div class="effect-axis" aria-hidden="true"><span>−1.2</span><span>0</span><span>+1.2</span></div>
+  <figcaption>Dots show mean differences across 81 images. Lines show paired 95% bootstrap intervals. Values left of zero favor attention. Values to the right favor the comparison.</figcaption>
+</figure>

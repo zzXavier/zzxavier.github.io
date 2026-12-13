@@ -1,0 +1,18 @@
+<figure class="note-figure transfer-grid">
+  {% assign groups = "train,development" | split: "," %}
+  {% for split in groups %}
+    <div class="transfer-group">
+      <strong>{% if split == "train" %}Training images{% else %}New development images{% endif %}</strong>
+      {% for row in page.results %}
+        {% assign flags = row[split] | split: "" %}
+        {% assign passed = row[split] | remove: "0" | size %}
+        <div class="transfer-row">
+          <span>{{ row.label }}</span>
+          <div class="outcome-cells" aria-hidden="true">{% for bit in flags %}<i{% if bit == "1" %} class="pass"{% endif %}></i>{% endfor %}</div>
+          <strong>{{ passed }}/{{ flags.size }}</strong>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <figcaption>Each square is one source image. Filled squares passed all four checks with both seeds. Columns line up within each split. Both trained rows use the 8,000-step checkpoint.</figcaption>
+</figure>

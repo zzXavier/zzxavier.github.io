@@ -3,6 +3,7 @@ title: "Subject Consistency in Personalized Generation and Local Editing"
 project_group: "Image Editing and Restoration"
 project_order: 2
 featured: 1
+redirect_from: /notes/subject-consistency/
 description: "Testing whether IP-Adapter preserves the product and still delivers the requested background."
 ---
 
@@ -32,5 +33,3 @@ I compared text-only editing with global and masked IP-Adapter conditioning. The
 ## What changed?
 
 On these requests, global conditioning improved mean reference similarity from 0.562 to 0.589 while background color coverage fell from 22.7% to 12.4%. These averages leave open whether the same individual edits drove both changes.
-
-[Read the research note on measuring subject preservation](/notes/subject-consistency/)

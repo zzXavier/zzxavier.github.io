@@ -9,6 +9,7 @@ pub_status: "Accepted"
 arxiv: "https://arxiv.org/abs/2611.37076"
 pdf: "https://arxiv.org/pdf/2611.37076"
 custom_venue: true
+redirect_from: /notes/matching-and-pose/
 ---
 
 <p class="venue"><strong>ACCV 2026</strong><span>Co-first author</span></p>
@@ -53,7 +54,5 @@ The mean covers pose error thresholds of 5°, 10° and 20°. We keep at least 10
 ## Where the gains stop
 
 A cleaner set of matches can still give a worse pose estimate. With ALIKED, MFilter increased the inlier ratio by 0.18 percentage points over descriptor similarity while mean pose AUC fell by 0.27 points. The inlier ratio alone tells us little about how the matches are distributed across a scene.
-
-[Read the research note on why these scores can diverge](/notes/matching-and-pose/)
 
 Figures and results from [Zhu, Zhang and Cheng, MFilter (ACCV 2026)](https://arxiv.org/abs/2611.37076). Tables 3 and 4 report the controlled comparison and the strongest low-cost alternatives.

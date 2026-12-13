@@ -38,6 +38,9 @@ layout: default
             <a href="{{ '/publications/' | relative_url }}" class="return-link">← Publications</a>
           {% endif %}
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          {% if page.research_note %}
+            <div class="note-meta"><time datetime="{{ page.experiment_date }}">{{ page.experiment_date | date: "%b %Y" }}</time><span>{{ page.topic }}</span></div>
+          {% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}

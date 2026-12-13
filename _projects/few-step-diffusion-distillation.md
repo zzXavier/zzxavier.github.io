@@ -3,6 +3,7 @@ title: "Few-Step Distillation and Inference Cost"
 project_group: "Image Generation and Evaluation"
 project_order: 3
 featured: 2
+redirect_from: /notes/missing-bicycle/
 description: "A four-step adapter, a 20-step teacher and a bicycle that went missing."
 ---
 
@@ -25,5 +26,3 @@ The four-step local adapter took 0.655 seconds per image, down from 2.774 second
 ## The missing bicycle
 
 On one prompt, the local adapter left out the bicycle. A timing benchmark would count that image as a completed run. For someone who asked for a bicycle, it would mean trying again.
-
-[Read the research note on speed and missing objects](/notes/missing-bicycle/)
