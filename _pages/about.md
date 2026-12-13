@@ -33,7 +33,7 @@ redirect_from:
 <section class="block">
   <h2 class="section-heading">Education</h2>
   <p class="degree"><strong>BNBU</strong> · B.S. in Computer Science and Technology <span>2024–2028 (expected)</span></p>
-  <p>I received a full freshman scholarship in 2024.</p>
+  <p>I received a full scholarship for three consecutive years (RMB 300,000 in total).</p>
 </section>
 
 <section class="block">

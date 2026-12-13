@@ -18,7 +18,7 @@ redirect_from:
 
 **Beijing Normal-Hong Kong Baptist University (BNBU)**<br>
 B.S. in Computer Science and Technology, 2024–2028 (expected)<br>
-Full freshman scholarship, 2024
+Full scholarship for three consecutive years (RMB 300,000 in total)
 
 ## Research experience
 
