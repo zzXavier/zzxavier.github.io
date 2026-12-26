@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "A Replayable Image Editing Agent"
 project_group: "Image Editing"
 project_order: 4

@@ -57,6 +57,10 @@ On MegaDepth1500, we compared different ways to rank the same XFeat matches. At 
 
 The mean covers pose error thresholds of 5°, 10° and 20°. We keep at least 100 matches when available and all matches for smaller sets.
 
+## My part in MFilter
+
+I designed and implemented an early scoring head. After comparing its cost and accuracy, I helped decide to drop it. I ran the ScanNet and HPatches evaluations and wrote the manuscript. The diagram above shows the head we ultimately used.
+
 ## Where the gains stop
 
 A cleaner set of matches can still give a worse pose estimate. With ALIKED, MFilter increased the inlier ratio by 0.18 percentage points over descriptor similarity while mean pose AUC fell by 0.27 points. The inlier ratio alone tells us little about how the matches are distributed across a scene.

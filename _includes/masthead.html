@@ -10,9 +10,9 @@
           {% assign active = true %}
         {% elsif page.research_note and link.url == '/notes/' %}
           {% assign active = true %}
-        {% elsif page.editing_research and link.url == '/projects/' %}
+        {% elsif page.editing_research and link.url == '/research/' %}
           {% assign active = true %}
-        {% elsif page.collection == 'projects' and link.url == '/projects/' %}
+        {% elsif page.collection == 'projects' and link.url == '/research/' %}
           {% assign active = true %}
         {% endif %}
         <a href="{{ link.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ link.title }}</a>

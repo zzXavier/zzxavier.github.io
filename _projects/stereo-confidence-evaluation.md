@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Confidence and Occlusion in Stereo Matching"
 project_group: "Visual Localization and Matching"
 project_order: 3

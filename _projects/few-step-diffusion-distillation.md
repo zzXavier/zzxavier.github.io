@@ -1,29 +1,17 @@
 ---
-title: "Few-Step Distillation and Inference Cost"
+sitemap: false
+title: "Timing a four-step adapter"
 project_group: "Image Generation and Evaluation"
 project_order: 3
-featured: 2
 redirect_from: /notes/missing-bicycle/
 description: "A four-step LoRA, a matched four-step DDIM baseline and a 20-step teacher on a laptop GPU."
 ---
 
-My four-step adapter finished a render 2.119 seconds faster than the 20-step teacher at the median. How much of that difference could I get simply by taking fewer steps?
+I trained a rank-two LoRA for 32 updates on Stable Diffusion 1.5. How much time did it save over simply taking fewer DDIM steps?
 
-## Experiment
+At 256 × 256 on a laptop RTX 4060, median latency fell from 2.774 s for 20-step DDIM to 0.655 s with the four-step adapter. **Four-step DDIM alone took 0.576 s.** Its mean pixel MSE against the 20-step teacher was 0.0799, compared with 0.1263 for the adapter.
 
-I trained a rank-two LoRA for 32 updates on Stable Diffusion 1.5. I also ran DDIM without the adapter at both four and 20 steps. Each setting used the same three held-out prompts and two noise seeds (3 and 13), with guidance fixed at 1.0.
-
-<div class="experiment timing-demo" data-timings>
-  {% include experiment-chart.html project=page %}
-  <div class="timing-control" hidden>
-    <button type="button" class="replay"><i class="fa-solid fa-play" aria-hidden="true"></i> Replay timings</button>
-    <span role="status">Measured medians · 1× speed</span>
-  </div>
-</div>
-
-After an untimed warm-up, I timed prompt encoding, denoising and decoding with GPU synchronization. The measurements exclude file writes. The replay uses recorded times.
-
-At four steps, **DDIM took 0.576 s and my adapter took 0.655 s**. DDIM also had lower mean pixel error against the 20-step teacher (MSE 0.0799 versus 0.1263). This measures agreement with the teacher. It cannot tell us whether either image followed the prompt.
+Each setting used three held-out prompts and two seeds (3 and 13) at guidance 1.0. Each of the six timings covered prompt encoding, denoising and decoding after warm-up, with GPU synchronization and no file writes.
 
 ## The missing bicycle
 

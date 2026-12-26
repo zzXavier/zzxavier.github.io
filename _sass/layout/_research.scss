@@ -1,9 +1,6 @@
 /* Shared identity and navigation */
 .contact,.byline { font-variant-numeric:tabular-nums; }
-.interest-links { padding-top:21px; margin:22px 0 0; border-top:1px solid var(--rule); }
-.interest-links h2 { font:600 14px/1.45 Inter, sans-serif; letter-spacing:0; margin:0 0 9px; }
-.interest-links a { display:block; font-size:14px; line-height:1.42; padding:5px 0; text-decoration:none; }
-.interest-links a:hover,.project-links a:hover,.view-switch:hover { text-decoration:underline; }
+.project-links a:hover,.view-switch:hover { text-decoration:underline; }
 .home-page #main { margin-top:38px; }
 .introduction p a strong { color:var(--blue); white-space:nowrap; }
 .introduction p { max-width:none; }
@@ -111,12 +108,9 @@
 @media (max-height:650px) { .home-page .sidebar { position:static; } }
 @media (max-width:835px) {
   .home-page #main { margin-top:26px; }
-  .interest-links { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:14px; padding-top:8px; }
-  .interest-links h2 { align-self:center; margin-bottom:0; }
   .contact { gap:12px; }
 }
 @media (max-width:650px) {
-  .interest-links { display:none; }
   .contact a[download] { display:none; }
   .home-page #main { margin-top:20px; }
   .home-page .sidebar { margin-bottom:21px; }

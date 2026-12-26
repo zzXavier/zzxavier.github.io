@@ -17,7 +17,7 @@ author_profile: true
 
 <ul>{% for doc in site.pages %}{% if doc.research_note %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endif %}{% endfor %}</ul>
 
-## Projects
+## Research
 
 [One-step image editing](/research/image-editing/)
 

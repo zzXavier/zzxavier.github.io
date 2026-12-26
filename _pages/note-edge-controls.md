@@ -1,9 +1,9 @@
 ---
 layout: single
-title: "Changing the baseline reversed the mask expansion result"
+title: "Matching the area changed the verdict on mask expansion"
 permalink: /notes/edge-controls/
 author_profile: true
-description: "Of 100 requests, 81 had measurable backgrounds. Attention caused less background change than a uniform update of equal strength, but more than a geometric expansion of equal area."
+description: "Of 100 edits, 81 had background pixels to score. Attention disturbed them less than a uniform update of equal strength. Picking the same number of locations by distance alone did better still."
 research_note: true
 related_note: /notes/pixel-pasteback/
 experiment_date: "2026-11-27"
@@ -26,25 +26,25 @@ contrasts:
     high: 1.138
 ---
 
-If an edit stops at the edge of a mask, should the model use the changed words in the prompt to decide where to extend it? I tested this on 100 PIE-Bench development requests. Of these, **81 had background pixels to evaluate**. Changing the baseline reversed which method better preserved the background.
+Suppose an edit needs a little room beyond the edge of a mask. Which pixels should get it? The idea here was to let attention to the changed words in the prompt pick the locations.
 
-## What counts as a fair comparison?
+Two comparisons gave opposite answers on the same images.
 
-I reused two cached U-Net passes per request. Only the last update changed. A narrow band around the automatically detected source region was eligible for extra editing. The proposed rule favored locations where attention to the changed words increased.
+* **Match the strength.** Spread the extra update uniformly along the boundary, keeping its total L2 norm fixed. Attention disturbed the background less.
+* **Match the area.** Allow the same number of locations to change, choosing those closest to the mask. This simpler rule preserved more of the background than attention did.
 
-I matched **strength** by spreading an update across the band with the same total L2 norm. I matched **area** by choosing the same number of locations, starting with those nearest the source region. I also kept the original output with no expansion.
+Of the 100 PIE-Bench development requests, 81 had background pixels to score. On those 81, leaving the mask alone gave the lowest mean background error of all four settings.
 
 {% include boundary-plot.html %}
 
-The attention rule disturbed the background less than a uniform change of the same strength. But choosing the nearest locations by geometry preserved more background at the same area. Keeping the boundary fixed did best of all.
+## Why stop at 100 requests?
 
-## Did the extra space help complete the edit?
+More background change might have been worth it if the edit finally worked. The two-model automatic check counted 19 successes without expansion and 20 with attention. The one new success had been uncertain. **None of the 35 clear failures became a success.**
 
-Against no expansion, the mean text–image alignment score in the edited region (CLIP) changed by **+0.010**, with a 95% interval of **−0.040 to +0.059**. The automatic review counted 20 successes instead of 19. The extra success came from a previously uncertain case. None of the 35 clear failures became a success.
-
-I stopped at the 100-request development set. The background cost was measurable, and the evidence for better instruction following was too weak to justify a 700-request run.
+Across all 100 requests, the mean change in edited-region CLIP was +0.010 relative to no expansion. The 95% interval ran from −0.040 to +0.059. That was too little evidence of a better edit to justify testing this rule on all 700 requests.
 
 <details class="note-method">
-  <summary>Which requests entered each estimate?</summary>
-  <p>I fixed seed 42 and used the same SD-Turbo predictions for every comparison. The update was active on 51 requests. The other 49 reused the original output and stayed in the analysis. All 100 requests contributed to CLIP and the automatic verdicts. I resampled source images in pairs across conditions 10,000 times for the 95% intervals.</p>
+  <summary>How the controls were matched</summary>
+  <p>All conditions reused the same two cached SD-Turbo U-Net passes per request (seed 42). Only the last update changed. The attention rule selected locations in a narrow band outside the detected source region where attention to the changed words had increased.</p>
+  <p>The rule triggered on 51 requests. The other 49 kept their original outputs and stayed in the analysis. All 100 entered the CLIP and automatic comparisons. The intervals use 10,000 paired bootstrap samples grouped by source image.</p>
 </details>

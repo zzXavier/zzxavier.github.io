@@ -12,6 +12,10 @@
 .cv-page section p { margin:4px 0 0; font-size:15px; }
 .cv-page .archive section p + p { margin-top:2px; }
 .cv-entry + .cv-entry { margin-top:17px; }
+.cv-page .cv-advisor { font-size:14px; color:var(--muted); }
+.cv-points { padding-left:1.15em; margin-top:8px; font-size:15px; }
+.cv-points li { padding-left:.12em; text-wrap:pretty; }
+.cv-points li + li { margin-top:7px; }
 .cv-entry { break-inside:avoid; }
 .cv-scholarship,.cv-venue { color:var(--accent); font-weight:550; }
 .cv-page .cv-paper .authors,.cv-page .cv-paper .contribution { display:inline; }
@@ -34,15 +38,18 @@
   }
   .cv-title h1 { font-size:24pt; }
   .cv-contacts { font-size:9pt; margin:4pt 0 0; }
-  .cv-page .archive h2 { margin:10pt 0 4pt; font-size:14pt; gap:9pt; }
+  .cv-page .archive h2 { margin:12pt 0 5pt; font-size:14pt; gap:9pt; }
   .cv-page .archive h3 { font-size:10.4pt; line-height:1.32; }
   .cv-page .archive h3 a { color:var(--blue); }
-  .cv-page section p, .cv-page .honors li { font-size:9.9pt; line-height:1.35; margin:1.5pt 0 0; }
+  .cv-page section p, .cv-page .honors li { font-size:10.2pt; line-height:1.4; margin:1.5pt 0 0; }
   .cv-page .archive section p + p { margin-top:1.5pt; }
   .cv-page .cv-paper .contribution { font-size:8.6pt; margin-left:8pt; }
   .cv-page .cv-venue, .cv-page .cv-row span,.cv-page .honors time { font-size:9pt; }
   .cv-page .cv-venue { margin-top:1pt; }
-  .cv-entry + .cv-entry { margin-top:6pt; }
+  .cv-entry + .cv-entry { margin-top:9pt; }
+  .cv-page .cv-advisor { font-size:9.5pt; }
+  .cv-points { font-size:9.9pt; margin-top:3pt; line-height:1.35; }
+  .cv-points li + li { margin-top:2pt; }
   .cv-page .honors li + li { margin-top:1.6pt; }
   .cv-page .honors li { gap:6pt; }
 }

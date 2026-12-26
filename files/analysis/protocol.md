@@ -10,9 +10,11 @@ Extract the ZIP and run this command in the extracted folder with Python 3.8 or 
 python reproduce.py
 ```
 
-The script needs only the standard library. It reads `editbench.csv` beside the script, or takes a CSV path as its first argument. It pools the ten task categories for each model and method and checks all six overall rows within an absolute tolerance of 0.000000001. It reports the corrected mean minus the original mean and the percentage change in background LPIPS relative to the original.
+The script needs only the standard library. It reads `editbench.csv` beside the script, or takes a CSV path as its first argument. It pools the ten task categories for each model and method and checks all six overall rows within an absolute tolerance of 0.000000001. It compares drift correction with both Original and Matched size. The LPIPS change is relative to the chosen baseline. The other differences are correction minus baseline in the original units.
 
 ## Experiment
+
+These three settings were selected from a wider experiment to examine the role of edit magnitude. The correction uses a residual update of the form discussed by Deutch et al. in [TurboEdit, equations 7 and 8](https://arxiv.org/html/2408.00735v1#S4.SS2). The baseline is [ChordEdit](https://arxiv.org/abs/2602.19083).
 
 All six runs used the same 700 requests from 692 distinct source images at 512 × 512, seed 42, in float32. Each edit took one step with two sequential U-Net calls. The first call grouped four predictions at noise levels 0.90 and 0.75 with relative weights 1 and 6. The second call refined the result at 0.30, reusing the same noise. The two alternatives batched an extra prediction into the second call. Masks were used only for evaluation.
 

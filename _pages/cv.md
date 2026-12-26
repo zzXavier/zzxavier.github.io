@@ -39,14 +39,19 @@ redirect_from:
       <h3><a href="{{ '/research/image-editing/' | relative_url }}">One-step image editing</a></h3>
       <span>Jun 2026 – present</span>
     </div>
-    <p>Working with <a href="https://wtchengcv.github.io/">Wentao Cheng</a> at BNBU, I evaluated ChordEdit on 700 PIE-Bench requests with SD-Turbo and SwiftBrush v2. Correcting drift reduced mean background LPIPS by 37.3% and 47.3%, respectively, on 556 eligible edits. Mean text alignment fell slightly across all 700 requests.</p>
+    <p class="cv-advisor">With <a href="https://wtchengcv.github.io/">Wentao Cheng</a> at BNBU</p>
+    <ul class="cv-points">
+      <li>Compared intermediate and final ChordEdit outputs to investigate when unwanted objects first appear. Local changes that were easy to spot in hindsight proved unreliable as predictors.</li>
+      <li>Analyzed <a href="{{ '/research/image-editing/#benchmark' | relative_url }}">700 PIE-Bench requests</a> on SD-Turbo and SwiftBrush v2. With edit size held fixed, drift correction reduced background LPIPS by 11.4% and 17.6%, respectively, but lowered PSNR on the 556 eligible edits.</li>
+      <li>Chose object replacement for a <a href="{{ '/notes/replacement-transfer/' | relative_url }}">LoRA transfer test</a> and checked the regional loss and evaluation criteria. An AI assistant scored the outputs. Requiring both seeds to pass gave 14/16 on training images and 0/24 on new images.</li>
+    </ul>
   </div>
   <div class="cv-entry">
     <div class="cv-row">
       <h3><a href="{{ '/publication/mfilter-accv-2026/' | relative_url }}">Sparse feature matching</a></h3>
       <span>Oct 2025 – Jun 2026</span>
     </div>
-    <p>I designed and implemented an early scoring head for MFilter, compared its cost and accuracy, and evaluated how the filter transferred to ScanNet and HPatches.</p>
+    <p>Designed and implemented an early scoring head for MFilter. Helped decide to drop it after comparing cost and accuracy. Ran the ScanNet and HPatches evaluations and wrote the paper.</p>
   </div>
 </section>
 
@@ -59,28 +64,23 @@ redirect_from:
 </section>
 
 <section aria-labelledby="projects">
-  <h2 id="projects">Selected projects</h2>
+  <h2 id="projects">Other studies</h2>
   <div class="cv-entry">
     <h3><a href="{{ '/projects/subject-consistent-image-editing/' | relative_url }}">Subject consistency in image editing</a></h3>
-    <p>I compared three ways to edit product photos. Across four held-out edits, global IP-Adapter conditioning raised mean reference similarity from 0.562 to 0.589 but reduced target color coverage from 22.7% to 12.4%.</p>
-  </div>
-  <div class="cv-entry">
-    <h3><a href="{{ '/projects/few-step-diffusion-distillation/' | relative_url }}">Few-step diffusion distillation</a></h3>
-    <p>I trained a LoRA adapter and timed six requests per setting on a laptop RTX 4060 at 256 × 256. Median latency was 0.655 s with my four-step adapter, 0.576 s with four-step DDIM and 2.774 s with 20-step DDIM.</p>
-  </div>
-  <div class="cv-entry">
-    <h3><a href="{{ '/projects/replayable-image-editing-agent/' | relative_url }}">A replayable image editing agent</a></h3>
-    <p>I logged 18 ComfyUI workflows to compare fixed and feedback policies. Both recovered from two injected rendering errors. Neither met both editing criteria on the two ordinary requests.</p>
+    <p>Compared three IP-Adapter settings on four held-out edits. Only one edit showed both higher reference similarity and lower target color coverage with global conditioning. It accounted for most of the change in both averages.</p>
   </div>
   <div class="cv-entry">
     <h3><a href="{{ '/projects/reliability-aware-planar-localization/' | relative_url }}">Reliability in planar localization</a></h3>
-    <p>I evaluated XFeat and ORB on 385 held-out HPatches pairs. The combined rule accepted 384 XFeat estimates, including 29 with a mean corner error above five pixels.</p>
+    <p>Tested rejection rules on 385 held-out HPatches pairs. The inlier-fraction rule and a combined rule each kept 355 correct XFeat estimates. The combined rule also kept one extra error (29 versus 28).</p>
   </div>
 </section>
 
 <section aria-labelledby="honors">
-  <h2 id="honors">Honors &amp; awards</h2>
-  {% include honors.html %}
+  <h2 id="honors">Selected honors</h2>
+  <ul class="honors">
+    <li><time datetime="2026">2026</time><span><strong>National Second Prize</strong> · 17th Lanqiao Cup, C++ Group</span></li>
+    <li><time datetime="2024">2024</time><span>Third Prize · Guangdong Collegiate Programming Contest (GDCPC)</span></li>
+  </ul>
 </section>
 
 <section aria-labelledby="skills">

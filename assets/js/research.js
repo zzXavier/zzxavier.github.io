@@ -43,44 +43,4 @@
       if (overlay) study.querySelector('.study-example:not([hidden]) input').focus({ preventScroll: true });
     });
   });
-
-  document.querySelectorAll('[data-timings]').forEach(demo => {
-    const controls = demo.querySelector('.timing-control');
-    const button = controls.querySelector('button');
-    const status = controls.querySelector('[role=status]');
-    const bars = [...demo.querySelectorAll('.measure')].map(row => ({
-      bar: row.querySelector('.bar'),
-      duration: parseFloat(row.lastElementChild.textContent) * 1000
-    }));
-    controls.hidden = false;
-    button.addEventListener('click', () => {
-      button.disabled = true;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const start = performance.now();
-      let finished = 0;
-      const slow = Math.max(...bars.map(item => item.duration));
-      status.textContent = 'Timing replay started';
-      function tick(now) {
-        const elapsed = now - start;
-        bars.forEach(({bar, duration}) => {
-          const fraction = Math.max(0, Math.min(1, elapsed / duration));
-          bar.style.transform = 'scaleX(' + (reduced ? Math.floor(fraction) : fraction) + ')';
-        });
-        if (elapsed >= slow) {
-          status.textContent = 'All runs finished · ' + (slow / 1000).toFixed(3) + ' s';
-          button.disabled = false;
-        } else {
-          if (!reduced) {
-            const count = bars.filter(item => elapsed >= item.duration).length;
-            if (count !== finished) {
-              finished = count;
-              status.textContent = count + ' of ' + bars.length + ' finished';
-            }
-          }
-          requestAnimationFrame(tick);
-        }
-      }
-      requestAnimationFrame(tick);
-    });
-  });
 })();

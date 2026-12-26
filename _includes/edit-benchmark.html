@@ -13,29 +13,31 @@
       </select>
     </label>
   </div>
-  <div aria-live="polite" aria-atomic="true">
-    {% for model in models %}
-      {% assign rows = site.data.editbench | where: 'model', model | where: 'task', 'All edits' %}
-      <table class="bench-table" data-results="{{ model }}">
-        <caption>{{ model }} · 700 edits · 556 with background pixels</caption>
-        <thead>
-          <tr><th scope="col">Setting</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑</th></tr>
-        </thead>
-        <tbody>
-          {% for row in rows %}
-            <tr><th scope="row">{{ row.method }}</th><td>{{ row.clip | round: 3 }}</td><td>{{ row.lpips | round: 3 }}</td><td>{{ row.psnr | round: 3 }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    {% endfor %}
-    <p class="bench-delta"></p>
+  {% for model in models %}
+    {% assign rows = site.data.editbench | where: "model", model | where: "task", "All edits" %}
+    <table class="bench-table" data-results="{{ model }}">
+      <caption>{{ model }} · 700 requests · 556 with background pixels</caption>
+      <thead>
+        <tr><th scope="col">Setting</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑</th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr><th scope="row">{{ row.method }}</th><td>{{ row.clip | round: 3 }}</td><td>{{ row.lpips | round: 3 }}</td><td>{{ row.psnr | round: 3 }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+  <div class="bench-reference" hidden>
+    <label>Compare drift correction with
+      <select name="reference"><option value="Matched size">Matched size</option><option value="Original">Original</option></select>
+    </label>
+    <p class="bench-delta" role="status"></p>
   </div>
-  <p class="study-footnote">Edited-region CLIP measures text alignment. Background LPIPS (×1,000) measures perceptual change, and background PSNR (dB) measures pixel fidelity. Arrows indicate the preferred direction.</p>
+  <p class="study-footnote">CLIP measures text alignment in the edited region. Background LPIPS (×1,000) measures perceptual change. PSNR (dB) measures pixel fidelity. Arrows show the preferred direction.</p>
   <details class="note-method">
-    <summary>How were the three settings compared?</summary>
-    <p><strong>Original</strong> uses ChordEdit’s target refinement. <strong>Drift correction</strong> subtracts the change observed when reconstructing the source. <strong>Matched size</strong> keeps the original edit direction and scales the update to the same length as the corrected edit in latent space.</p>
-    <p>Each run used seed 42 and one step with two sequential U-Net calls. Both controls batch an extra prediction into the second call. The three settings therefore have different compute costs.</p>
-    <p>The 700 requests use 692 distinct sources. I measured CLIP over the edit region and background scores over its complement, filling excluded pixels with black. Background metrics omit requests where the mask covers the entire image. These scores describe one seed.</p>
+    <summary>Evaluation protocol and cost</summary>
+    <p>700 requests from 692 PIE-Bench images, 512 × 512, seed 42. CLIP uses all 700 edits. The 556 edits with background pixels contribute to LPIPS and PSNR. Each metric uses the full image with the excluded region filled in black.</p>
+    <p>All three settings use two sequential U-Net calls. Correction and the matched control batch an extra prediction into the second call. On a single RTX 5090, mean time per request from encoding to decoding was about 0.301 s for the original and 0.315–0.316 s for the other settings, excluding warm-up.</p>
   </details>
   <script type="application/json">{{ site.data.editbench | jsonify }}</script>
 </div>

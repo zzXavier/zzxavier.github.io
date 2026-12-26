@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Reinforcement Learning for Image Generation"
 project_group: "Image Generation and Evaluation"
 project_order: 6

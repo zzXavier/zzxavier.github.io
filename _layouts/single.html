@@ -27,11 +27,7 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.collection == "projects" %}
-            {% if page.sitemap == false %}
-              <a href="{{ '/projects/' | relative_url }}" class="return-link">← Projects</a>
-            {% else %}
-              <a href="{{ '/projects/' | relative_url }}#{{ page.project_group | slugify }}" class="return-link">← {{ page.project_group }}</a>
-            {% endif %}
+            <a href="{{ '/research/' | relative_url }}" class="return-link">← Research</a>
           {% elsif page.research_note %}
             <a href="{{ '/notes/' | relative_url }}" class="return-link">← Research notes</a>
           {% elsif page.collection == "publications" %}
@@ -104,7 +100,7 @@ layout: default
       {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% if page.collection == 'projects' %}
-        <a class="return-link project-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
+        <a class="return-link project-back" href="{{ '/research/' | relative_url }}">← Back to research</a>
       {% else %}
         {% if page.research_note %}
           <section class="block related-notes">

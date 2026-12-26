@@ -76,12 +76,14 @@ def main():
             m = results[model, method]
             print(f"{method:<19} {m['clip']:9.4f} {m['lpips']:12.4f} "
                   f"{m['psnr']:10.4f} {m['seconds']:10.5f}")
-        base = results[model, "Original"]
         drift = results[model, "Drift correction"]
-        delta = {key: drift[key] - base[key] for key in WEIGHTS}
-        print(f"{'Correction - base':<19} {delta['clip']:+9.4f} {delta['lpips']:+12.4f} "
-              f"{delta['psnr']:+10.4f} {delta['seconds']:+10.5f}")
-        print(f"Relative change in background LPIPS: {delta['lpips'] / base['lpips']:+.2%}")
+        for label in ("Original", "Matched size"):
+            reference = results[model, label]
+            delta = {key: drift[key] - reference[key] for key in WEIGHTS}
+            print(f"Correction vs. {label}:")
+            print(f"  LPIPS {delta['lpips'] / reference['lpips']:+.2%} relative, "
+                  f"PSNR {delta['psnr']:+.3f} dB, CLIP {delta['clip']:+.4f}, "
+                  f"time {delta['seconds']:+.5f} s/edit")
 
 
 if __name__ == "__main__":

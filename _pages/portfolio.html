@@ -1,34 +1,40 @@
 ---
 layout: archive
-title: "Projects"
-permalink: /projects/
+title: Research
+permalink: /research/
+redirect_from:
+  - /projects/
 author_profile: true
-project_groups:
-  - Image Editing
-  - Image Generation and Evaluation
-  - Visual Localization and Matching
+description: "Zhixiong Zhang’s work on one-step image editing, product appearance and the reliability of visual matches."
 ---
 
-<p class="demo-link"><a href="{{ '/research/image-editing/' | relative_url }}">One-step image editing <span aria-hidden="true">→</span></a> Compare edits, inspect image details and explore results on 700 requests.</p>
-{% comment %}Keep old project URLs working for existing citations without listing retired entries.{% endcomment %}
-{% assign listed = site.projects | where_exp: "project", "project.sitemap != false" %}
-<nav id="selected" aria-label="Project categories" class="categories">
-  {% for group in page.project_groups %}
-    <a href="#{{ group | slugify }}">{{ group }}</a>
-  {% endfor %}
-</nav>
-{% for group in page.project_groups %}
-  {% assign projects = listed | where: "project_group", group | sort: "project_order" %}
-  <section class="block project-group" aria-labelledby="{{ group | slugify }}"{% if group == "Image Editing" %} id="image-editing-and-restoration"{% endif %}>
-    <h2 class="section-heading" id="{{ group | slugify }}">{{ group }}</h2>
-    {% include featured-projects.html projects=projects %}
-    {% for project in projects %}
-      {% unless project.featured %}
-        <article class="project-item">
-          <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-          <p>{{ project.description | default: project.excerpt | strip_html | strip_newlines }}</p>
-        </article>
-      {% endunless %}
-    {% endfor %}
-  </section>
-{% endfor %}
+<article class="research-lead" id="image-editing">
+  <div class="note-meta">Jun 2026 – present <span>With <a href="https://wtchengcv.github.io/">Wentao Cheng</a> at BNBU</span></div>
+  <h2><a href="{{ '/research/image-editing/' | relative_url }}">One-step image editing</a></h2>
+  <p>I asked ChordEdit to give this bedroom an Egyptian style. The target prompt stayed the same. Changing “black bed” to “bed” in the description of the original photo altered the pillow and the lampshade.</p>
+  <figure class="index-example">
+    <a href="{{ '/research/image-editing/#captions' | relative_url }}">
+      <img src="{{ '/images/edits/bedroom.jpg' | relative_url }}" width="512" height="512" alt="Original bedroom with white pillows and a bedside lamp.">
+      <img src="{{ '/images/edits/egyptian-room.png' | relative_url }}" width="512" height="512" alt="Restyled room using black bed in the source caption.">
+      <img src="{{ '/images/edits/bed-omit.png' | relative_url }}" width="512" height="512" alt="Restyled room using bed, with a different pillow and lampshade.">
+    </a>
+    <figcaption>The original is on the left. The middle edit uses “black bed” and the right uses “bed”. <a href="{{ '/research/image-editing/#captions' | relative_url }}">Inspect the details</a> · <a href="https://huggingface.co/SHRyu97/HATIE">HATIE 13688</a>, Ryu et al., adapted with ChordEdit under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</figcaption>
+  </figure>
+  <div class="resource-links">
+    <a href="{{ '/research/image-editing/' | relative_url }}">Read the study →</a>
+    <a href="{{ '/research/image-editing/#benchmark' | relative_url }}">Matched comparisons</a>
+    <a href="{{ '/research/image-editing/#analysis' | relative_url }}">Data &amp; analysis</a>
+  </div>
+</article>
+
+<section class="block other-studies" id="selected" aria-labelledby="studies-title">
+  <h2 class="section-heading" id="studies-title">Other studies</h2>
+  <article class="project-item" id="image-editing-and-restoration">
+    <h3><a href="{{ '/projects/subject-consistent-image-editing/' | relative_url }}">Subject consistency in image editing</a></h3>
+    <p>One shampoo bottle accounted for most of the change in the averages. With a reference photo, the similarity score went up and most of the blue background disappeared.</p>
+  </article>
+  <article class="project-item" id="visual-localization-and-matching">
+    <h3><a href="{{ '/projects/reliability-aware-planar-localization/' | relative_url }}">When a reliable-looking match fails</a></h3>
+    <p>The median reprojection error for 11 inliers was just 1.44 pixels. The projected corners missed by 722 pixels on average. All three rejection rules accepted the estimate.</p>
+  </article>
+</section>

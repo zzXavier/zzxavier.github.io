@@ -16,13 +16,3 @@
   </div>
   {% endunless %}
 </aside>
-{% if page.url == "/" %}
-<nav class="interest-links" aria-label="Research path">
-  <h2>Research path</h2>
-  <ol>
-    <li><a href="{{ '/publication/mfilter-accv-2026/' | relative_url }}">Visual matching</a></li>
-    <li><a href="{{ '/projects/few-step-diffusion-distillation/' | relative_url }}">Diffusion distillation</a></li>
-    <li><a href="{{ '/research/image-editing/' | relative_url }}" class="current-topic">One-step editing</a></li>
-  </ol>
-</nav>
-{% endif %}

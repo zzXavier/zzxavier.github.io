@@ -1,9 +1,9 @@
 ---
 layout: single
-title: "Testing how a 16-image LoRA transfers to new subjects"
+title: "A LoRA trained on 16 images failed on all 24 new ones"
 permalink: /notes/replacement-transfer/
 author_profile: true
-description: "Normalizing the loss raised the training pass count from 11/16 to 14/16. Both adapters scored 0/24 on new images under a two-seed, AI-assisted review."
+description: "Normalizing the loss raised the training pass count from 11/16 to 14/16. An AI assistant found no passing edits on the 24 new images, even when each seed was scored separately."
 research_note: true
 related_note: /notes/pose-control/
 experiment_date: "2026-10-10"
@@ -20,26 +20,28 @@ results:
     development: "000000000000000000000000"
 ---
 
-After 8,000 updates, the rank-16 LoRA trained with normalized loss passed on **14/16 training images and 0/24 new development images**. The 24 new images yielded 48 outputs for this adapter, two per image. None passed even when scored individually.
+I chose LoRA to test whether the editor could learn to replace one object without damaging its surroundings. I checked the training setup an AI assistant suggested and tried it on 16 image pairs.
 
-An AI-assisted visual review checked each output for the requested object, removal of the old structure, plausible shape and contact, and no severe damage elsewhere. A source image passed only if **both seeds (42 and 123)** met all four criteria.
+After 8,000 updates, the adapter trained with normalized loss passed on **14 of 16 training images**. It failed on all 24 new development images, including the two the untrained editor got right.
+
+An AI assistant scored the images for this internal development check. Each output had to show the target object, remove the old structure, preserve plausible shape and contact, and avoid severe damage elsewhere. Both seeds (42 and 123) had to pass for a source image to count. There was no independent human review.
 
 {% include transfer-grid.html %}
 
-## One change to the loss
+## Was the two-seed rule too strict?
 
-I trained two adapters for the same two-pass SD-Turbo editor. Both started from identical weights and saw the same sequence of 32,000 image and noise draws. Each training image appeared between 1,857 and 2,069 times.
+The normalized adapter produced 48 outputs for the 24 new images. Only four showed the requested object. For 23 of the 24 images, at least one seed caused severe damage outside the intended edit. **Even scoring the 48 outputs individually, none passed all four checks.**
 
-The original loss added two mean absolute errors in latent space. The edited region was compared with the target. The preserved region was compared with the source, weighted by the ratio of preserved to edited pixels, *r*. For the second adapter I divided the whole loss by *1 + r*. This kept the relative weights within each image fixed while reducing the influence of examples with small edits.
+## What normalization changed
 
-In the last 2,000 updates, gradient clipping occurred **1,919 times** with the original loss and **zero times** with the normalized loss. Neither adapter passed on a new image.
+Both rank-16 adapters used the same two-pass SD-Turbo editor, initial weights and sequence of 32,000 training draws. Each training image appeared between 1,857 and 2,069 times.
 
-## Where transfer broke down
+The original loss added two mean absolute errors in latent space. The edited region was compared with the target and the preserved region with the source. The second term had weight *r*, the ratio of preserved area to edited area. A small edit could give that image a very large weight.
 
-On new images, the normalized adapter formed the target object in only 4 of 48 outputs. On 23 of the 24 images, at least one seed severely damaged content that should have stayed intact. Even relaxing the requirement that both seeds pass would leave the score at zero.
+Dividing the whole loss by *1 + r* kept the relative weights within an image while reducing the influence of those small edits. In the last 2,000 updates, gradient clipping went from 1,919 steps to zero. The gradients were easier to manage, but the adapter still struggled to form the new object.
 
 <details class="note-method">
-  <summary>Data split and training runs</summary>
-  <p>I used a fixed internal split of MagicBrush training data. I separated editing sessions and image hashes, then screened for near duplicates. The 24 development images were separate from the official test set.</p>
-  <p>I completed one matched training run per loss. The two seeds vary the evaluation noise. The independent training repeat was incomplete.</p>
+  <summary>Which images and runs count here?</summary>
+  <p>The 16 training pairs and 24 development images came from an internal split of MagicBrush training data. Editing sessions and image hashes were separated, with an additional check for near duplicates. The 24 images were outside the official test set.</p>
+  <p>The comparison covers one training run per loss, matched for initialization and data. The two seeds varied evaluation noise. A separate training repeat was incomplete.</p>
 </details>
