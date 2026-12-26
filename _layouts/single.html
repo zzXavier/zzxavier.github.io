@@ -27,8 +27,8 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.collection == "projects" %}
-            {% if page.featured %}
-              <a href="{{ '/projects/' | relative_url }}#selected" class="return-link">← Selected experiments</a>
+            {% if page.sitemap == false %}
+              <a href="{{ '/projects/' | relative_url }}" class="return-link">← Projects</a>
             {% else %}
               <a href="{{ '/projects/' | relative_url }}#{{ page.project_group | slugify }}" class="return-link">← {{ page.project_group }}</a>
             {% endif %}

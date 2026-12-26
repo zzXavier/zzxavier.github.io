@@ -1,6 +1,6 @@
 ---
 title: "A Replayable Image Editing Agent"
-project_group: "Image Editing and Restoration"
+project_group: "Image Editing"
 project_order: 4
 research_interactive: true
 description: "I logged 18 ComfyUI workflows to compare how fixed and feedback-driven policies respond to errors and whether the resulting images satisfy the request."

@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Training Data Quality and Mixtures"
 project_group: "Image Generation and Evaluation"
 project_order: 4

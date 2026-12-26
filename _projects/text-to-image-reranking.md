@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Multi-Attribute Scoring and Reranking for Text-to-Image Generation"
 project_group: "Image Generation and Evaluation"
 project_order: 1

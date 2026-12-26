@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Recurrent Image Generation under a Fixed Compute Budget"
 project_group: "Image Generation and Evaluation"
 project_order: 5

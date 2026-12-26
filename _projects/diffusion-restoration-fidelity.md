@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Detail Fidelity in Diffusion Restoration"
 project_group: "Image Editing and Restoration"
 project_order: 3

@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Kontext Watercolor Studio"
 project_group: "Image Editing and Restoration"
 project_order: 5

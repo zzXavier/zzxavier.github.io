@@ -129,7 +129,8 @@ sup { font-size:.73em; line-height:0; }
 .measure + .measure .bar { background:var(--accent); }
 .experiment-chart small { display:block; line-height:1.4; margin-top:10px; color:var(--muted); font-size:13px; }
 .project-row small { display:none; }
-.categories { margin-top:38px; display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; }
+.categories { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:14px; }
+.categories a { padding-block:3px; }
 .return-link { display:inline-block; font-size:14px; font-weight:550; margin-bottom:16px; }
 .page__inner-wrap header { margin-bottom:22px; }
 .page__inner-wrap .authors { margin-top:-10px; }

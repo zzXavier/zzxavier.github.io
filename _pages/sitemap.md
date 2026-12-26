@@ -21,6 +21,7 @@ author_profile: true
 
 [One-step image editing](/research/image-editing/)
 
-<ul>{% for doc in site.projects %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endfor %}</ul>
+{% assign listed_projects = site.projects | where_exp: "project", "project.sitemap != false" %}
+<ul>{% for doc in listed_projects %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endfor %}</ul>
 
 [XML sitemap](/sitemap.xml)

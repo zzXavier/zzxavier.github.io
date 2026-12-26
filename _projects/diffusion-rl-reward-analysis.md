@@ -2,6 +2,7 @@
 title: "Reinforcement Learning for Image Generation"
 project_group: "Image Generation and Evaluation"
 project_order: 6
+description: "On three held-out prompts, the frozen model with best-of-four reranking earned a higher mean preference reward than either trained DDPO policy."
 ---
 
 I implemented a reinforcement learning loop for image generation and examined how training rewards compared with independent evaluations and sample diversity.

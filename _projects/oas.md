@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "OAS: Graduate Application Project"
 collection: projects
 project_group: "Software Projects"

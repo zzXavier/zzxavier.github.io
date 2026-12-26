@@ -4,26 +4,24 @@ title: "Projects"
 permalink: /projects/
 author_profile: true
 project_groups:
-  - Image Editing and Restoration
+  - Image Editing
   - Image Generation and Evaluation
   - Visual Localization and Matching
-  - Software Projects
 ---
 
 <p class="demo-link"><a href="{{ '/research/image-editing/' | relative_url }}">One-step image editing <span aria-hidden="true">→</span></a> Compare edits, inspect image details and explore results on 700 requests.</p>
-<section id="selected">
-  <h2 class="section-heading">Selected experiments</h2>
-  {% include featured-projects.html %}
-</section>
-<nav aria-label="Project categories" class="categories">
+{% comment %}Keep old project URLs working for existing citations without listing retired entries.{% endcomment %}
+{% assign listed = site.projects | where_exp: "project", "project.sitemap != false" %}
+<nav id="selected" aria-label="Project categories" class="categories">
   {% for group in page.project_groups %}
     <a href="#{{ group | slugify }}">{{ group }}</a>
   {% endfor %}
 </nav>
 {% for group in page.project_groups %}
-  <section class="block project-group" aria-labelledby="{{ group | slugify }}">
+  {% assign projects = listed | where: "project_group", group | sort: "project_order" %}
+  <section class="block project-group" aria-labelledby="{{ group | slugify }}"{% if group == "Image Editing" %} id="image-editing-and-restoration"{% endif %}>
     <h2 class="section-heading" id="{{ group | slugify }}">{{ group }}</h2>
-    {% assign projects = site.projects | where: "project_group", group | sort: "project_order" %}
+    {% include featured-projects.html projects=projects %}
     {% for project in projects %}
       {% unless project.featured %}
         <article class="project-item">

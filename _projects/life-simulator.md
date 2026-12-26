@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Life Simulator"
 collection: projects
 project_group: "Software Projects"

@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Product Background Editing"
 project_group: "Image Editing and Restoration"
 project_order: 1

@@ -1,6 +1,6 @@
 ---
 title: "Subject Consistency in Personalized Generation and Local Editing"
-project_group: "Image Editing and Restoration"
+project_group: "Image Editing"
 project_order: 2
 featured: 1
 redirect_from: /notes/subject-consistency/

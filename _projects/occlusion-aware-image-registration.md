@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Unsupervised Image Registration under Partial Occlusion"
 project_group: "Visual Localization and Matching"
 project_order: 2

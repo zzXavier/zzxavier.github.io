@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Preference Alignment and Reward Hacking in Diffusion Models"
 project_group: "Image Generation and Evaluation"
 project_order: 2

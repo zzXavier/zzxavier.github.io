@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "PokeBattle Insight"
 collection: projects
 project_group: "Software Projects"
