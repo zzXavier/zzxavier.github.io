@@ -49,7 +49,7 @@
   .note-index .note-item h3 { font-size:18px; }
   .note-index .note-item { padding-right:20px; }
   .note-triptych { grid-template-columns:1fr 1fr; }
-  .note-triptych > div:first-child { grid-column:1/-1; }
+  .note-triptych:not(.pose-outputs) > div:first-child { grid-column:1/-1; }
   .note-triptych span { font-size:12px; }
   .effect-plot,.transfer-grid { padding:15px 12px; }
   .transfer-row { grid-template-columns:1fr auto; gap:3px; }

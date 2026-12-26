@@ -21,7 +21,7 @@ redirect_from:
 
 **Beijing Normal-Hong Kong Baptist University (BNBU)**<br>
 B.S. in Computer Science and Technology, 2024–2028 (expected)<br>
-Full scholarship for three consecutive years (RMB 300,000 in total)
+Full tuition scholarship for three consecutive academic years (RMB 300,000 in total)
 
 ## Research experience
 
@@ -29,7 +29,7 @@ Full scholarship for three consecutive years (RMB 300,000 in total)
 I study how to preserve a subject’s identity in a single editing step with [Wentao Cheng](https://wtchengcv.github.io/) at BNBU.
 
 **[MFilter: Pair-Conditioned Keypoint Matchability for Lightweight Sparse Matching](/publication/mfilter-accv-2026/)**<br>
-ACCV 2026 · Co-first author · [Paper](https://arxiv.org/abs/2611.37076)<br>
+ACCV 2026 · [Paper](https://arxiv.org/abs/2611.37076)<br>
 Xinpeng Zhu†, **Zhixiong Zhang†**, Wentao Cheng († equal contribution)<br>
 We reranked sparse XFeat matches using both images. At 90% retention on MegaDepth1500, mean pose AUC rose from 55.58% with descriptor similarity to 56.65% with MFilter.
 

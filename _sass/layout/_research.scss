@@ -5,7 +5,7 @@
 .interest-links a { display:block; font-size:14px; line-height:1.42; padding:5px 0; text-decoration:none; }
 .interest-links a:hover,.project-links a:hover,.view-switch:hover { text-decoration:underline; }
 .home-page #main { margin-top:38px; }
-.introduction p a strong { color:var(--blue); }
+.introduction p a strong { color:var(--blue); white-space:nowrap; }
 .introduction p { max-width:none; }
 .introduction p a { text-decoration-color:var(--bar); }
 .introduction p a:hover { text-decoration-color:currentColor; }
@@ -49,16 +49,11 @@
 .edit-gallery .view-switch { min-height:34px; }
 
 /* Timeline, publication and projects */
-.updates,.honors { list-style:none; padding:0; }
-.updates li,.honors li { display:grid; grid-template-columns:6.7em minmax(0,1fr); font-size:15px; align-items:baseline; gap:14px; }
-.updates time,.honors time { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
-.updates li + li,.honors li + li { margin-top:10px; }
-.honors li { grid-template-columns:3em minmax(0,1fr); }
+.honors { list-style:none; padding:0; }
+.honors li { display:grid; grid-template-columns:3em minmax(0,1fr); font-size:15px; align-items:baseline; gap:14px; }
+.honors time { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.honors li + li { margin-top:10px; }
 .honors .undated { grid-column:2; }
-.featured-paper .paper-row { display:block; }
-.featured-paper .paper-copy h3 { font-size:21px; max-width:36em; }
-.featured-paper .authors,.featured-paper .contribution { display:inline; }
-.featured-paper .contribution { margin-left:10px; }
 .education-row { display:grid; grid-template-columns:24% 1fr; align-items:center; gap:28px; font-size:15px; }
 .education-row img { background:#fff; border-radius:4px; }
 [data-theme=dark] .education-row img { padding:7px; }
@@ -135,10 +130,7 @@
   .study-credit[open] { flex-basis:100%; }
   .study-credit[open] summary { text-align:left; }
   .study-options { gap:6px; }
-  .updates li { grid-template-columns:5em minmax(0,1fr); gap:10px; }
-  .updates time,.honors time { font-size:13px; }
-  .featured-paper .paper-copy h3 { font-size:18px; }
-  .featured-paper .contribution { display:block; margin-left:0; }
+  .honors time { font-size:13px; }
   .education-row { display:block; }
   .education-row img { width:170px; margin-bottom:14px; }
   .note-page .page__content { font-size:16px; }
@@ -150,8 +142,6 @@
 @media (max-width:370px) {
   .top-line nav a { font-size:13px; }
   .study-options { font-size:12px; }
-  .updates li { display:block; }
-  .updates time { display:block; margin-bottom:2px; }
 }
 @media print {
   .switches,.view-switch,.timing-control,.cv-options,.related-notes { display:none; }

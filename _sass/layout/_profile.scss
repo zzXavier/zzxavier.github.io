@@ -27,7 +27,7 @@ body {
 }
 a { color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 a:hover { color:var(--accent); text-decoration:underline; }
-a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 button { background:none; border:none; color:var(--blue); font:inherit; cursor:pointer; padding:0; }
 button:hover { color:var(--accent); }
 img { display:block; max-width:100%; height:auto; }
@@ -100,8 +100,8 @@ sup { font-size:.73em; line-height:0; }
 .paper-copy h3 a:hover,.paper-copy h2 a:hover,.project-row h3 a:hover { color:var(--blue); }
 .venue { gap:12px; flex-wrap:wrap; font-size:14px; font-weight:540; color:var(--accent); line-height:1.35; }
 .venue strong { font-weight:750; letter-spacing:.025em; color:var(--blue); }
-.venue span { border-left:1px solid var(--bar); padding-left:12px; }
 .authors { font-size:15px; }
+.authors > span,.authors > strong { white-space:nowrap; }
 .contribution { margin-top:1px; font-size:13px; color:var(--muted); }
 .resource-links { flex-wrap:wrap; gap:4px 20px; margin-top:12px; }
 .resource-links a { font-size:14px; font-weight:580; }
@@ -111,7 +111,11 @@ sup { font-size:.73em; line-height:0; }
 .panel img { position:absolute; width:314.342%; max-width:none; left:-3.44%; top:-64.12%; }
 .panel.filtered img { top:-202.54%; }
 .panel span { position:absolute; bottom:5px; left:5px; font-size:11px; letter-spacing:.02em; background:rgba(9,26,38,.88); color:white; padding:1px 6px; border-radius:2px; }
-.paper-summary { padding-top:24px; }
+.paper-row + .paper-row { border-top:1px solid var(--rule); padding-top:24px; margin-top:24px; }
+.paper-summary { margin-top:8px; font-size:15px; line-height:1.5; }
+.paper-copy .resource-links { margin-top:8px; }
+.paper-copy .resource-links a { display:inline-flex; align-items:center; min-height:28px; }
+.paper-copy h2,.paper-copy h3,.pose-highlight h3 { text-wrap:balance; }
 .project-row + .project-row, .project-item + .project-item {
   padding-top:23px; margin-top:23px; border-top:1px solid var(--rule);
 }

@@ -1,6 +1,8 @@
 {% assign notes = site.pages | where: "research_note", true | sort: "experiment_date" | reverse %}
+{% if include.omit %}{% assign notes = notes | where_exp: "note", "note.url != include.omit" %}{% endif %}
+{% assign max_notes = include.limit | default: notes.size %}
 <div class="notes-list{% if include.compact %} notes-compact{% endif %}">
-  {% for note in notes %}
+  {% for note in notes limit:max_notes %}
     {% unless page.url == note.url %}
       <article class="note-item">
         <div class="note-meta"><time datetime="{{ note.experiment_date }}">{{ note.experiment_date | date: "%b %Y" }}</time><span>{{ note.topic }}</span></div>

@@ -3,7 +3,9 @@ title: "MFilter: Pair-Conditioned Keypoint Matchability for Lightweight Sparse M
 collection: publications
 category: conferences
 permalink: /publication/mfilter-accv-2026/
-excerpt: "MFilter uses both images to rank the matches a sparse matcher has already found. It changes which matches reach the pose estimator while keeping the feature extractor and matcher fixed."
+short_name: "MFilter"
+venue_short: "ACCV 2026"
+excerpt: "MFilter uses both views to rerank matches for camera pose estimation."
 venue: "Asian Conference on Computer Vision (ACCV 2026)"
 pub_status: "Accepted"
 arxiv: "https://arxiv.org/abs/2611.37076"
@@ -12,7 +14,7 @@ custom_venue: true
 redirect_from: /notes/matching-and-pose/
 ---
 
-<p class="venue"><strong>ACCV 2026</strong><span>Co-first author</span></p>
+<p class="venue"><strong>{{ page.venue_short }}</strong></p>
 
 {% include paper-links.html paper=page %}
 
@@ -22,7 +24,7 @@ Two windows on the same building can look almost identical. When a camera moves,
 
 {% include match-viewer.html %}
 
-The lines connect candidate matches. Each example in [Figure 3](https://arxiv.org/html/2611.37076v1#S4.F3) shows the original XFeat matches and the subset that MFilter keeps. The inlier ratio measures the share of matches that pass a geometric check.
+Green lines mark matches that pass the geometric check. Red lines mark those that fail. The inlier ratio compares raw XFeat with MFilter for the selected image pair in [Figure 3](https://arxiv.org/html/2611.37076v1#S4.F3). The table below reports camera pose accuracy across the full benchmark.
 
 ## How MFilter works
 

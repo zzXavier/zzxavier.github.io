@@ -1,5 +1,6 @@
 {% assign featured = site.projects | where_exp: "entry", "entry.featured != nil" | sort: "featured" %}
-{% for entry in featured %}
+{% assign max_projects = include.limit | default: featured.size %}
+{% for entry in featured limit:max_projects %}
   {% assign info = site.data.highlights[entry.slug] %}
   <article class="project-row">
     {% include experiment-chart.html project=entry %}

@@ -7,5 +7,4 @@ author_profile: true
 
 {% for paper in site.publications reversed %}
   {% include paper-row.html paper=paper level=2 %}
-  <p class="paper-summary">{{ paper.excerpt | strip_html }}</p>
 {% endfor %}

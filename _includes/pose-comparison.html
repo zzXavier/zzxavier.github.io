@@ -1,0 +1,16 @@
+<div class="note-triptych{% if include.outputs_only %} pose-outputs{% endif %}">
+  {% unless include.outputs_only %}
+  <div>
+    <a class="pose-image" href="{{ '/images/edits/path.jpg' | relative_url }}"><img src="{{ '/images/edits/path.jpg' | relative_url }}" width="960" height="640" alt="A brown horse standing on a grassy path."></a>
+    <span>Input photograph</span>
+  </div>
+  {% endunless %}
+  <div>
+    <a class="pose-image output" href="{{ '/images/edits/grazing-original-direction.png' | relative_url }}"><img src="{{ '/images/edits/grazing-original-direction.png' | relative_url }}" width="512" height="512" alt="A second horse head appears above the grass to the right of the main horse."></a>
+    <span>Original direction</span>
+  </div>
+  <div>
+    <a class="pose-image output" href="{{ '/images/edits/grazing-reflected-direction.png' | relative_url }}"><img src="{{ '/images/edits/grazing-reflected-direction.png' | relative_url }}" width="512" height="512" alt="A single horse stands in a field with its muzzle far above the grass."></a>
+    <span>Reflected direction</span>
+  </div>
+</div>

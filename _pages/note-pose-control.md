@@ -12,20 +12,7 @@ topic: "Pose editing"
 The instruction was to lower the horse’s muzzle to the grass. One output contains a second, detached head. The other shows a single horse with its head held high. **Both missed the requested pose.**
 
 <figure class="note-figure">
-  <div class="note-triptych">
-    <div>
-      <a class="pose-image" href="{{ '/images/edits/path.jpg' | relative_url }}"><img src="{{ '/images/edits/path.jpg' | relative_url }}" width="960" height="640" alt="A brown horse standing on a grassy path."></a>
-      <span>Input photograph</span>
-    </div>
-    <div>
-      <a class="pose-image output" href="{{ '/images/edits/grazing-original-direction.png' | relative_url }}"><img src="{{ '/images/edits/grazing-original-direction.png' | relative_url }}" width="512" height="512" alt="A second horse head appears above the grass to the right of the main horse."></a>
-      <span>Original direction</span>
-    </div>
-    <div>
-      <a class="pose-image output" href="{{ '/images/edits/grazing-reflected-direction.png' | relative_url }}"><img src="{{ '/images/edits/grazing-reflected-direction.png' | relative_url }}" width="512" height="512" alt="A single horse stands in a field with its muzzle far above the grass."></a>
-      <span>Reflected direction</span>
-    </div>
-  </div>
+  {% include pose-comparison.html %}
   <figcaption>Same prompt and seed (27195). The viewer crops the padding added for inference. Click either output to see the full image. Source photo by <a href="https://commons.wikimedia.org/wiki/File:Horse_posing_in_the_grass.jpg">Joselodos</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</figcaption>
 </figure>
 
