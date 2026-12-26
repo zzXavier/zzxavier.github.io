@@ -7,7 +7,7 @@
     <span>{{ site.author.bio }}</span>
     <span>{{ site.author.location }}</span>
   </div>
-  {% unless page.url == "/" %}
+  {% unless page.url == "/" or page.url == "/cv/" %}
   <div class="contact">
     <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
     <a href="https://github.com/{{ site.author.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>

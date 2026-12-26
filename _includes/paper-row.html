@@ -8,7 +8,11 @@
     <p class="venue"><strong>{{ include.paper.venue_short }}</strong></p>
     <h{{ include.level }}><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title }}</a></h{{ include.level }}>
     {% include paper-authors.html %}
-    <p class="paper-summary">{{ include.paper.excerpt | strip_html }}</p>
+    {% if page.url == "/publications/" %}
+      <p class="paper-summary">{{ include.paper.finding }}</p>
+    {% else %}
+      <p class="paper-summary">{{ include.paper.excerpt | strip_html }}</p>
+    {% endif %}
     {% include paper-links.html paper=include.paper summary=true %}
   </div>
 </article>

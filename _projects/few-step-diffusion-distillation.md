@@ -4,14 +4,14 @@ project_group: "Image Generation and Evaluation"
 project_order: 3
 featured: 2
 redirect_from: /notes/missing-bicycle/
-description: "I measured end-to-end latency and checked prompt fidelity for a four-step adapter and a 20-step Stable Diffusion teacher on a laptop RTX 4060."
+description: "A four-step LoRA, a matched four-step DDIM baseline and a 20-step teacher on a laptop GPU."
 ---
 
-I trained a diffusion adapter to generate images in fewer steps on a laptop GPU. I measured end-to-end latency, peak memory use and image quality across three step counts using a Stable Diffusion teacher, a public consistency adapter and my local adapter.
+My four-step adapter finished a render 2.119 seconds faster than the 20-step teacher at the median. How much of that difference could I get simply by taking fewer steps?
 
 ## Experiment
 
-I timed generation at 256 pixels on a laptop RTX 4060. The bars replay the median time per image for two configurations at real speed.
+I trained a rank-two LoRA for 32 updates on Stable Diffusion 1.5. I also ran DDIM without the adapter at both four and 20 steps. Each setting used the same three held-out prompts and two noise seeds (3 and 13), with guidance fixed at 1.0.
 
 <div class="experiment timing-demo" data-timings>
   {% include experiment-chart.html project=page %}
@@ -21,8 +21,15 @@ I timed generation at 256 pixels on a laptop RTX 4060. The bars replay the media
   </div>
 </div>
 
-The four-step adapter took **0.655 seconds** per image at the median, compared with **2.774 seconds** for the 20-step teacher. Both the adapter and the step count changed, so the 2.119-second difference measures their combined effect.
+After an untimed warm-up, I timed prompt encoding, denoising and decoding with GPU synchronization. The measurements exclude file writes. The replay uses recorded times.
+
+At four steps, **DDIM took 0.576 s and my adapter took 0.655 s**. DDIM also had lower mean pixel error against the 20-step teacher (MSE 0.0799 versus 0.1263). This measures agreement with the teacher. It cannot tell us whether either image followed the prompt.
 
 ## The missing bicycle
 
-One prompt called for a bicycle. The four-step adapter finished the render but left the bicycle out of the image. The latency figures measure one render. Estimating the time to get an acceptable image would also require counting retries.
+<figure class="experiment-figure">
+  <a href="{{ '/images/experiments/bicycle-512.png' | relative_url }}"><img src="{{ '/images/experiments/bicycle-512.png' | relative_url }}" alt="A yellow bicycle by a brick wall in the teacher and public adapter outputs. The locally trained adapter produced a blurred field." width="768" height="280"></a>
+  <figcaption>Separate 512 × 512 example. From left to right, the 20-step teacher (guidance 7.5), my four-step adapter and a public four-step LCM-LoRA (both 1.0). The timing experiment above used 256 × 256 throughout.</figcaption>
+</figure>
+
+The prompt asked for a yellow bicycle beside a brick wall. The teacher and the public adapter rendered one. My adapter missed it. Since guidance also differed, this example illustrates a failure without isolating its cause. Measuring time to an acceptable result would require counting retries.

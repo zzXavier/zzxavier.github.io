@@ -1,0 +1,47 @@
+{% assign preview = include.note %}
+{% case preview.url %}
+  {% when "/notes/pose-control/" %}
+    <div class="note-preview note-triptych pose-outputs">
+      <div class="pose-image output"><img src="{{ '/images/edits/grazing-original-direction.png' | relative_url }}" alt="Before reflection, the horse has a second head." width="512" height="512"></div>
+      <div class="pose-image output"><img src="{{ '/images/edits/grazing-reflected-direction.png' | relative_url }}" alt="After reflection, the horse looks intact but still stands upright." width="512" height="512"></div>
+    </div>
+  {% when "/notes/edge-controls/" %}
+    <div class="note-preview mini-chart">
+      <strong>Δ background LPIPS × 1,000</strong>
+      {% for row in preview.contrasts %}
+        <div class="mini-row">
+          <span>{{ row.short }}</span>
+          <div class="effect-range" aria-hidden="true">
+            <div class="effect-line" style="left:{{ row.low | plus: 1.2 | times: 100.0 | divided_by: 2.4 }}%;right:{{ 1.2 | minus: row.high | times: 100.0 | divided_by: 2.4 }}%"></div>
+            <span style="left:{{ row.estimate | plus: 1.2 | times: 100.0 | divided_by: 2.4 }}%"></span>
+          </div>
+          <b>{% if row.low > 0 %}+{% endif %}{{ row.estimate }}</b>
+        </div>
+      {% endfor %}
+    </div>
+  {% when "/notes/replacement-transfer/" %}
+    {% assign trained = preview.results | last %}
+    <div class="note-preview mini-chart">
+      <strong>Passes · normalized loss</strong>
+      {% assign splits = "train,development" | split: "," %}
+      {% for split in splits %}
+        {% assign flags = trained[split] | split: "" %}
+        <div class="mini-grid">
+          <span>{% if split == "train" %}Training{% else %}New images{% endif %}</span>
+          <b>{{ trained[split] | remove: "0" | size }}/{{ flags.size }}</b>
+          <div class="outcome-cells" aria-hidden="true">{% for bit in flags %}<i{% if bit == "1" %} class="pass"{% endif %}></i>{% endfor %}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% when "/notes/pixel-pasteback/" %}
+    <div class="note-preview mini-chart">
+      <strong>Median exact match rate</strong>
+      {% for row in preview.exact_match %}
+        <div class="mini-row">
+          <span>{{ row.method }}</span>
+          <span class="chart-track" aria-hidden="true"><span class="bar" style="width:{{ row.percent }}%"></span></span>
+          <b>{{ row.percent }}%</b>
+        </div>
+      {% endfor %}
+    </div>
+{% endcase %}

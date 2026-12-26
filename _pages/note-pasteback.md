@@ -3,13 +3,21 @@ layout: single
 title: "How pixel blending changes background preservation scores"
 permalink: /notes/pixel-pasteback/
 author_profile: true
-description: "Blending the original photo back into ten fixed outputs cut median background error from 3.497 to 0.073 without another model call."
+description: "Blending the source back into ten fixed outputs raised the median share of unchanged background pixels from 1.99% to 97.37%. I tested five photos with two seeds each."
 research_note: true
+related_note: /notes/edge-controls/
+exact_match:
+  - method: Direct
+    percent: 1.99
+  - method: RGB blend
+    percent: 97.37
 experiment_date: "2026-09-28"
 topic: "Object removal"
 ---
 
-I held ten object-removal outputs fixed and changed only the last image-compositing step. The median share of pixels outside the removal mask that matched the original **exactly** rose from **1.99% to 97.37%**.
+Returning the original photo would give **zero background error** while leaving the unwanted object untouched. How far can this score move when the model’s predictions stay fixed?
+
+I changed only the final compositing step for ten object-removal outputs from five photos and two seeds per photo. The median share of background pixels matching the source exactly rose from **{{ page.exact_match[0].percent }}% to {{ page.exact_match[1].percent }}%**.
 
 ## A comparison that reuses the same prediction
 
@@ -32,4 +40,4 @@ I then used the model’s [optional RGB compositing step](https://github.com/Zho
 
 At seed 123, the model assigned a mean opacity of 1.01 out of 255 outside the moon mask. The blend restored 99.4% of those pixels exactly. For the trees, the mean opacity was 39.74 out of 255, so more generated content survived outside the mask. Only 63.9% of the pixels matched exactly.
 
-All ten comparisons favored the blend. But simply returning the original photograph would score zero error on this measure and leave every unwanted object in place. I therefore report background preservation separately from object removal. These five scenes have no clean reference showing what lay behind the objects.
+Blending reduced background error in all ten comparisons. That result says little about removal quality. These five scenes have no clean reference showing what lay behind the objects.

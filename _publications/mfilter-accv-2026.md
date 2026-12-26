@@ -10,6 +10,10 @@ venue: "Asian Conference on Computer Vision (ACCV 2026)"
 pub_status: "Accepted"
 arxiv: "https://arxiv.org/abs/2611.37076"
 pdf: "https://arxiv.org/pdf/2611.37076"
+finding: "At 90% target retention on MegaDepth1500, MFilter improved mean pose AUC by 1.07 points over descriptor similarity. A margin baseline scored slightly higher."
+program: "https://accv2026.org/wp-content/uploads/2026/12/accv2026_program.pdf#page=22"
+poster: "P1-56"
+bibtex: "/assets/mfilter.bib"
 custom_venue: true
 redirect_from: /notes/matching-and-pose/
 ---

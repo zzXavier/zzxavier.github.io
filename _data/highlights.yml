@@ -1,6 +1,6 @@
 subject-consistent-image-editing:
   title: Subject consistency in image editing
-  summary: "On four held-out product edits, global IP-Adapter conditioning increased similarity to the reference photo. The share of the background matching the requested color fell by 10.3 percentage points."
+  summary: "Global IP-Adapter conditioning raised mean reference similarity and reduced target color coverage. Only one of four held-out edits showed both changes."
   action: Compare both metrics
   metric: Mean reference similarity
   conditions: "Four held-out requests · Same products and seeds"
@@ -10,7 +10,9 @@ subject-consistent-image-editing:
       value: 0.562
     - label: Global ref.
       value: 0.589
-  detail: "Applying the reference to the whole image raised mean similarity by 0.027."
+    - label: Regional
+      value: 0.558
+  detail: "Global conditioning gave the highest mean cosine similarity. The same encoder supplied the reference features and measured similarity."
   alternate:
     metric: Target color coverage
     unit: "%"
@@ -19,19 +21,23 @@ subject-consistent-image-editing:
         value: 22.7
       - label: Global ref.
         value: 12.4
-    detail: "The share of background pixels matching the requested color fell by 10.3 percentage points."
+      - label: Regional
+        value: 20.4
+    detail: "Global conditioning reduced target color coverage by 10.3 percentage points relative to text alone. Restricting it to the foreground recovered most of that gap."
 few-step-diffusion-distillation:
   title: Few-step diffusion distillation
-  summary: "I trained a four-step adapter and compared it with a 20-step Stable Diffusion teacher. At 256 pixels on a laptop RTX 4060, the adapter saved 2.119 seconds per image at the median."
+  summary: "My four-step LoRA was faster than 20-step DDIM but slower than four-step DDIM. I measured median latency over six requests per setting on a laptop RTX 4060."
   action: Replay the timings
-  metric: Median latency
-  conditions: "256-pixel benchmark · Laptop RTX 4060"
+  metric: Median latency by step count
+  conditions: "256 × 256 · Laptop RTX 4060 · Six requests per setting"
   unit: " s"
   values:
-    - label: 20 steps
+    - label: DDIM · 20
       value: 2.774
-    - label: 4 steps
+    - label: LoRA · 4
       value: 0.655
+    - label: DDIM · 4
+      value: 0.576
 stereo-confidence-evaluation:
   title: Confidence in stereo matching
   summary: "On Middlebury’s Adirondack scene, a one-pixel left–right consistency check reduced RAFT-Stereo disparity error while retaining 87.8% of the pixels with valid ground truth."

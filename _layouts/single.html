@@ -108,8 +108,8 @@ layout: default
       {% else %}
         {% if page.research_note %}
           <section class="block related-notes">
-            <h2 class="section-heading">More research notes</h2>
-            {% include notes-list.html %}
+            <h2 class="section-heading">Related note</h2>
+            {% include notes-list.html related=true %}
           </section>
         {% else %}
           {% include post_pagination.html %}

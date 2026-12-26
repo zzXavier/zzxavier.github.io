@@ -57,9 +57,9 @@
       button.disabled = true;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const start = performance.now();
-      const fast = Math.min(...bars.map(item => item.duration));
+      let finished = 0;
       const slow = Math.max(...bars.map(item => item.duration));
-      status.textContent = 'Both runs started';
+      status.textContent = 'Timing replay started';
       function tick(now) {
         const elapsed = now - start;
         bars.forEach(({bar, duration}) => {
@@ -67,11 +67,15 @@
           bar.style.transform = 'scaleX(' + (reduced ? Math.floor(fraction) : fraction) + ')';
         });
         if (elapsed >= slow) {
-          status.textContent = 'Both finished · ' + ((slow - fast) / 1000).toFixed(3) + ' s apart';
+          status.textContent = 'All runs finished · ' + (slow / 1000).toFixed(3) + ' s';
           button.disabled = false;
         } else {
-          if (elapsed >= fast && status.textContent === 'Both runs started') {
-            status.textContent = '4 steps finished · 20 steps still running';
+          if (!reduced) {
+            const count = bars.filter(item => elapsed >= item.duration).length;
+            if (count !== finished) {
+              finished = count;
+              status.textContent = count + ' of ' + bars.length + ' finished';
+            }
           }
           requestAnimationFrame(tick);
         }

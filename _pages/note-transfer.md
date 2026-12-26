@@ -3,8 +3,9 @@ layout: single
 title: "Testing how a 16-image LoRA transfers to new subjects"
 permalink: /notes/replacement-transfer/
 author_profile: true
-description: "Normalizing the loss raised the pass count from 11 to 14 on 16 training images. Both adapters failed on all 24 new images."
+description: "Normalizing the loss raised the training pass count from 11/16 to 14/16. Both adapters scored 0/24 on new images under a two-seed, AI-assisted review."
 research_note: true
+related_note: /notes/pose-control/
 experiment_date: "2026-10-10"
 topic: "Object replacement"
 results:
@@ -19,7 +20,9 @@ results:
     development: "000000000000000000000000"
 ---
 
-At 8,000 updates, a rank-16 LoRA passed the object replacement test on 14 of its 16 training images. On 24 new images, **none of its 48 outputs passed**, even when I scored the two seeds separately.
+After 8,000 updates, the rank-16 LoRA trained with normalized loss passed on **14/16 training images and 0/24 new development images**. The 24 new images yielded 48 outputs for this adapter, two per image. None passed even when scored individually.
+
+An AI-assisted visual review checked each output for the requested object, removal of the old structure, plausible shape and contact, and no severe damage elsewhere. A source image passed only if **both seeds (42 and 123)** met all four criteria.
 
 {% include transfer-grid.html %}
 
@@ -36,7 +39,7 @@ In the last 2,000 updates, gradient clipping occurred **1,919 times** with the o
 On new images, the normalized adapter formed the target object in only 4 of 48 outputs. On 23 of the 24 images, at least one seed severely damaged content that should have stayed intact. Even relaxing the requirement that both seeds pass would leave the score at zero.
 
 <details class="note-method">
-  <summary>Data split and scoring rule</summary>
+  <summary>Data split and training runs</summary>
   <p>I used a fixed internal split of MagicBrush training data. I separated editing sessions and image hashes, then screened for near duplicates. The 24 development images were separate from the official test set.</p>
-  <p>For each source, both evaluation seeds (42 and 123) had to produce the requested object, remove the old structure, preserve plausible shape and contact, and avoid severe damage elsewhere. The labels came from an AI-assisted visual review. This was one matched training run per loss. The independent training repeat was incomplete.</p>
+  <p>I completed one matched training run per loss. The two seeds vary the evaluation noise. The independent training repeat was incomplete.</p>
 </details>

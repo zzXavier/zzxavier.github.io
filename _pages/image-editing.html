@@ -59,7 +59,7 @@ variants:
     <h2 class="section-heading" id="bench-title">How much background detail survives?</h2>
     <p>In a separate experiment, I ran the same 700 PIE-Bench requests on two models. Reconstructing the source revealed changes that occurred even without an edit. I tested whether subtracting that drift would protect the background.</p>
     {% include edit-benchmark.html %}
-    <p><strong>Across all edits,</strong> drift correction reduced mean background LPIPS by 37.3% on SD-Turbo and 47.3% on SwiftBrush v2. Edited-region CLIP fell by 0.64 and 0.54 points, respectively. The size-matched comparison gave the highest background PSNR on both models.</p>
+    <p><strong>On the 556 requests with background pixels,</strong> drift correction reduced mean background LPIPS by 37.3% on SD-Turbo and 47.3% on SwiftBrush v2. Across all 700 requests, edited-region CLIP fell by 0.64 and 0.54 points, respectively. The size-matched comparison gave the highest background PSNR on both models.</p>
     <p>Preserving the background by one measure can come at the cost of matching the request. I report the scores separately so the trade-off stays visible.</p>
   </section>
 

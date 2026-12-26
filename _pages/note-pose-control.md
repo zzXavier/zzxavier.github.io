@@ -3,8 +3,9 @@ layout: single
 title: "Measuring pose accuracy separately from visual quality"
 permalink: /notes/pose-control/
 author_profile: true
-description: "Changing the direction of a latent update cleared 18 severe artifact flags. All 18 outputs now showed a standing horse, despite requests to rear or graze."
+description: "Two AI-assisted reviews agreed on severe damage in 18/32 edits before reflection and 0/32 afterward. The requested pose still scored 0/32 in both conditions."
 research_note: true
+related_note: /notes/replacement-transfer/
 experiment_date: "2026-12-12"
 topic: "Pose editing"
 ---
@@ -13,7 +14,7 @@ The instruction was to lower the horse’s muzzle to the grass. One output conta
 
 <figure class="note-figure">
   {% include pose-comparison.html %}
-  <figcaption>Same prompt and seed (27195). The viewer crops the padding added for inference. Click either output to see the full image. Source photo by <a href="https://commons.wikimedia.org/wiki/File:Horse_posing_in_the_grass.jpg">Joselodos</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</figcaption>
+  <figcaption>Both edits use the same prompt and seed (27195). Only the direction of the correction changes. The viewer crops the padding added for inference. Click either output to see the full image. Source photo by <a href="https://commons.wikimedia.org/wiki/File:Horse_posing_in_the_grass.jpg">Joselodos</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</figcaption>
 </figure>
 
 ## Holding the size of the edit fixed
@@ -36,4 +37,4 @@ Every case that both reviews initially flagged as damaged became a standing hors
 
 A separate check kept the original direction and halved the correction. Five outputs received a damage flag from one review and none received flags from both. The reviews agreed on 4 standing horses and 2 successful actions out of 32. Halving the correction changes the distances, so I kept this check separate from the matched comparison.
 
-I stopped testing additional directions on this set. The next question is whether the moving body part actually leaves its original position while the rest of the scene stays put. The [homepage examples](/#editing) cover different tasks, including object replacement and style transfer.
+I stopped testing additional directions on this set. The next question is whether the moving body part actually leaves its original position while the rest of the scene stays put. I also tested how much of the [background survives a one-step edit](/research/image-editing/#benchmark).
